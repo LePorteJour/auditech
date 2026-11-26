@@ -777,6 +777,113 @@ input:focus,select:focus,textarea:focus{border-color:var(--text2);background-col
 }
 input.auditor-input,input.mobile-auditor{background-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
 input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+/* ---------- Onglets et prise en charge ---------- */
+.ptabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:-4px 0 20px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg)}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{flex:none;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--text2);padding:10px 12px 11px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ptab:hover{color:var(--text)}
+.ptab.on{color:var(--text);font-weight:600;border-bottom-color:var(--accent)}
+.ptab-badge:empty{display:none}
+.ptab-badge{font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;background:var(--surface3);color:var(--text);text-align:center;font-variant-numeric:tabular-nums}
+.ptab-badge.ko{background:var(--bad);color:#fff}
+.ptab-panel[hidden]{display:none}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pcard-h{font-size:15px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.pcard-top .pcard-h{margin:0}
+.pcard-intro,.pnote{font-size:13px;color:var(--text2);margin:6px 0 14px;line-height:1.5}
+.pnote{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--mid);border-radius:6px;padding:10px 12px}
+.pcount{font-size:12px;font-weight:600;color:var(--text2);background:var(--surface3);border-radius:9px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.pf{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pf-wide{grid-column:1/-1}
+.pf label{font-size:13px;font-weight:500;color:var(--text2);margin:0}
+.pf textarea{min-height:70px}
+.pf-hint{font-size:12px;color:var(--text3);line-height:1.4}
+.prep{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:6px;margin-top:16px}
+.prep-row{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--border)}
+.prep-row:first-child{border-top:0}
+.prep-row label{font-size:14px;color:var(--text);line-height:1.35}
+.prep-row small{display:block;font-size:12px;color:var(--text3);margin-top:2px}
+.pinel-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--text);border:1.5px solid var(--text);border-radius:4px;padding:0 5px;line-height:16px;margin-left:4px;vertical-align:1px}
+.pinel-alert{margin-top:14px;background:var(--danger-bg);border:1px solid #F0B4B4;border-left:4px solid var(--bad);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.5}
+.pinel-alert ul{margin:6px 0 0 18px;padding:0}
+@media(max-width:768px){.prep-row{grid-template-columns:1fr;gap:6px}}
+.pcalc{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--text);border-radius:6px;padding:12px 14px;font-size:14px;margin:-4px 0 14px;line-height:1.5}
+.pcalc:empty{display:none}
+.pbtn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;margin-top:10px}
+.pcard-top .pbtn{margin-top:0}
+.pbtn:hover{background:var(--surface2);border-color:var(--border2)}
+.pempty{font-size:14px;color:var(--text3);margin:12px 0 0}
+.prow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;padding:14px 40px 14px 0;border-top:1px solid var(--border);position:relative;margin-top:12px}
+.pcell{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px}
+.pcell>span{font-size:12px;font-weight:500;color:var(--text3)}
+.pcell-wide{grid-column:span 2}
+.pdel{position:absolute;right:0;top:34px;width:30px;height:30px;border:1px solid var(--border);background:var(--surface);border-radius:6px;color:var(--text3);cursor:pointer}
+.pdel:hover{color:var(--bad);border-color:var(--bad)}
+.pkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.pkpis>div{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.pkpis b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pkpis span{font-size:12px;color:var(--text2);line-height:1.35;display:block;margin-top:2px}
+.pkpis .ko b{color:var(--bad)} .pkpis .warn b{color:#B07A00}
+.pkpis.tight{margin:4px 0 0}
+.pdocs{display:flex;flex-direction:column}
+.pdoc{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr);gap:10px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
+.pdoc:first-child{border-top:0}
+.pdoc-n{font-size:14px;font-weight:500}
+.pseg{display:inline-grid;grid-template-columns:repeat(3,auto);border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--surface2)}
+.pseg button{border:0;border-left:1px solid var(--border);background:none;font:inherit;font-size:13px;padding:8px 10px;min-height:38px;cursor:pointer;color:var(--text)}
+.pseg button:first-child{border-left:0}
+.pseg button.on.ok{background:var(--good);color:#fff;font-weight:600}
+.pseg button.on.ko{background:var(--bad);color:#fff;font-weight:600}
+.pseg button.on.na{background:var(--c1);color:#fff;font-weight:600}
+.pbadge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--surface3);color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pbadge.ok{background:var(--success-bg);color:var(--good)}
+.pbadge.warn{background:var(--warn-bg);color:var(--warn)}
+.pbadge.ko{background:var(--bad);color:#fff}
+.pverifs{padding:0;overflow:hidden}
+.pverif{padding:14px 18px;border-top:1px solid var(--border)}
+.pverif:first-child{border-top:0}
+.pverif.lvl-late{box-shadow:inset 4px 0 0 var(--bad)}
+.pverif.lvl-soon{box-shadow:inset 4px 0 0 var(--mid)}
+.pverif.lvl-na{opacity:.6}
+.pverif-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.pverif-n{font-size:14px;font-weight:600}
+.pverif-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.pnext{font-size:14px;font-weight:600;padding:9px 0;font-variant-numeric:tabular-nums}
+.ptable-wrap{overflow-x:auto}
+.ptable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ptable th{text-align:left;font-size:12px;font-weight:600;color:var(--text2);padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.ptable td{padding:9px 10px;border-bottom:1px solid var(--border)}
+.ptable tr.dim td{color:var(--text3)}
+.ptable tr.late td{color:var(--bad);font-weight:600}
+.ptable tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--text)}
+.plist{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.pmuted{color:var(--text3);font-weight:400}
+.act-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;margin-top:10px}
+.act-meta label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text3);font-weight:500}
+.act-meta input,.act-meta select{font-size:13px;padding:7px 9px}
+.action-item>div{flex:1;min-width:0}
+/* Équipement : statut et fiche technique */
+.eq-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.eq-na{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;flex:none}
+.eq-na button{border:0;border-left:1px solid var(--border);background:var(--surface);font:inherit;font-size:12px;color:var(--text3);padding:5px 9px;cursor:pointer}
+.eq-na button:first-child{border-left:0}
+.eq-na button.on{background:var(--c2);color:#fff;font-weight:600}
+.equip-wrap.is-na .equip-body>*:not(.eq-inv){opacity:.45}
+.eq-inv{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+.eq-inv summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);list-style-position:inside}
+.eq-inv[open] summary{margin-bottom:10px}
+.eq-fin{font-weight:500;color:var(--text3);margin-left:6px}
+.eq-fin.late{color:var(--bad)}
+@media(max-width:768px){
+  .pgrid,.pverif-grid,.act-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pdoc{grid-template-columns:1fr}
+  .pcard{padding:16px 14px}
+  .prow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ptabs{margin:-4px -14px 16px;padding:0 10px}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -814,6 +921,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
       <button class="mob-drawer-item" onclick="closeMobDrawer();openAuditFile()"><span class="di-icon">📂</span><span>Ouvrir un fichier d'audit</span></button>
       <div style="height:1px;background:var(--border);margin:4px 0"></div>
       <button class="mob-drawer-item" onclick="closeMobDrawer();generatePDF()"><span class="di-icon">📄</span><span>Générer rapport PDF</span></button>
+      <button class="mob-drawer-item btn-word" onclick="closeMobDrawer();generateDOCX()"><span class="di-icon" data-icon="file-pen-line"></span><span>Rapport Word (.docx)</span></button>
       <button class="mob-drawer-item" onclick="closeMobDrawer();generateExcel()"><span class="di-icon">📊</span><span>Exporter Excel</span></button>
     </div>
     <div id="mpanel-transfer" class="mob-drawer-btns" style="display:none">
@@ -885,7 +993,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
       </div>
       <div class="nav-item" id="nav-7" onclick="goToPage(7)">
         <div class="nav-icon">⚠️</div>
-        <div class="nav-label">Documents manquants</div>
+        <div class="nav-label">Passation et documents</div>
         <div class="nav-check" id="chk-7">—</div>
       </div>
       <div class="nav-item" id="nav-8" onclick="goToPage(8)">
@@ -995,6 +1103,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
           <button class="btn-sync" onclick="saveAuditToFile()"><span class="sync-icon">💾</span><span>Enregistrer sur l'ordinateur</span></button>
           <button class="btn-sync" onclick="openAuditFile()"><span class="sync-icon">📂</span><span>Ouvrir un fichier d'audit</span></button>
           <button class="btn-sync" onclick="generatePDF()"><span class="sync-icon">📄</span><span>Générer rapport PDF</span></button>
+          <button class="btn-sync btn-word" onclick="generateDOCX()"><span class="sync-icon" data-icon="file-pen-line"></span><span>Rapport Word (.docx)</span></button>
           <button class="btn-sync" onclick="generateExcel()"><span class="sync-icon">📊</span><span>Exporter Excel</span></button>
         </div>
       </div>
@@ -1024,6 +1133,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
       <select class="audit-select" id="audit-select" onchange="onAuditSelect(this)" title="Changer d'audit"></select>
       <div style="display:flex;gap:8px">
         <button class="btn-pdf ghost" onclick="generateExcel()"><span data-icon="sheet"></span>Excel</button>
+        <button class="btn-pdf ghost btn-word" onclick="generateDOCX()"><span data-icon="file-pen-line"></span>Word</button>
         <button class="btn-pdf" onclick="generatePDF()"><span data-icon="file-text"></span>Rapport PDF</button>
       </div>
     </div>
@@ -1428,7 +1538,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
             <textarea id="a-pmr-obs" placeholder="Référence du diagnostic, travaux engagés…" oninput="saveAdmin()"></textarea>
           </div>
         </div>
-<div class="page-nav"><button class="btn-nav" onclick="goToPage(5)">← Contrats en cours</button><div class="nav-spacer"></div><button class="btn-nav primary" onclick="goToPage(7)">Documents manquants →</button></div>
+<div class="page-nav"><button class="btn-nav" onclick="goToPage(5)">← Contrats en cours</button><div class="nav-spacer"></div><button class="btn-nav primary" onclick="goToPage(7)">Passation et documents →</button></div>
       </div>
 
       <div class="page" id="page-7">
@@ -1463,7 +1573,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
             <button class="btn-add-row" onclick="addCounterRow()">+ Ajouter un compteur</button>
           </div>
         </div>
-<div class="page-nav"><button class="btn-nav" onclick="goToPage(7)">← Documents manquants</button><div class="nav-spacer"></div><button class="btn-nav primary" onclick="goToPage(9)">Contrats de maintenance →</button></div>
+<div class="page-nav"><button class="btn-nav" onclick="goToPage(7)">← Passation et documents</button><div class="nav-spacer"></div><button class="btn-nav primary" onclick="goToPage(9)">Contrats de maintenance →</button></div>
       </div>
 
       <div class="page" id="page-9">
@@ -1479,7 +1589,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
             </div>
             <div class="listing-wrap">
               <table class="listing-table" id="contracts-table">
-                <thead><tr><th>Prestataire</th><th>Périmètre</th><th>Début</th><th>Échéance</th><th>Montant</th><th style="width:32px"></th></tr></thead>
+                <thead><tr><th>Prestataire</th><th>Périmètre</th><th>Début</th><th>Échéance</th><th>Préavis</th><th>Reconduction</th><th>Limite de résiliation</th><th>Montant</th><th style="width:32px"></th></tr></thead>
                 <tbody id="contracts-body"></tbody>
               </table>
             </div>
@@ -1724,6 +1834,7 @@ input.auditor-input:focus,input.mobile-auditor:focus{background-color:rgba(255,2
 
         <div style="margin-top:24px">
           <button class="btn-pdf" style="width:100%;justify-content:center;padding:14px;font-size:15px" onclick="generatePDF()">📄 Générer et télécharger le rapport PDF</button>
+          <button class="btn-pdf ghost btn-word" style="width:100%;justify-content:center;padding:12px;font-size:15px;margin-top:8px" onclick="generateDOCX()"><span data-icon="file-pen-line"></span>Télécharger la version Word (.docx)</button>
         </div>
 
       
@@ -1772,7 +1883,9 @@ const DOMAINS = [
     {n:"Façades", hint:"Menuiseries, joints, bardage"},
     {n:"Étanchéité façades", hint:"Infiltrations, fissures"},
     {n:"Menuiseries extérieures", hint:"Fenêtres, portes, vitrages — état, étanchéité"},
-    {n:"Stores et protections solaires", hint:"Motorisation, état"}
+    {n:"Stores et protections solaires", hint:"Motorisation, état"},
+    {n:"Structure / gros œuvre", hint:"Fissures, déformations, aciers corrodés, planchers", hse:true},
+    {n:"Infiltrations et humidité", hint:"Sous-sols, toitures-terrasses, joints de façade"}
   ]},
   {id:1, name:"Électricité courant fort", short:"Courant fort", icon:"⚡", equips:[
     {n:"Poste de livraison / transformateur", hint:"Sec, huile, puissance, nombre", hse:true},
@@ -1847,7 +1960,9 @@ const DOMAINS = [
     {n:"Revêtements sol", hint:"Nature, état, glissance"},
     {n:"Peintures", hint:"État, dernière intervention"},
     {n:"Serrurerie", hint:"Portes palières, issues secours"},
-    {n:"Portes automatiques", hint:"Coulissantes, pivotantes — contrôle", hse:true}
+    {n:"Portes automatiques", hint:"Coulissantes, pivotantes — contrôle", hse:true},
+    {n:"Local déchets", hint:"Ventilation, propreté, tri, point d'eau"},
+    {n:"Cuisine du restaurant d'entreprise", hint:"Hottes et extraction, bac à graisse, gaz", hse:true}
   ]},
   {id:8, name:"Espaces extérieurs et VRD", short:"Espaces ext. / VRD", icon:"🌿", equips:[
     {n:"Espaces verts", hint:"Surface, entretien, arrosage"},
@@ -1856,7 +1971,8 @@ const DOMAINS = [
     {n:"Réseau EP et séparateur d'hydrocarbures", hint:"Regards, noues, séparateur d'hydrocarbures (entretien)", hse:true},
     {n:"Clôtures, portails et barrières", hint:"Nature, état, motorisation, verrouillage", hse:true},
     {n:"Signalétique extérieure", hint:"Marquage sol, panneaux, état"},
-    {n:"Mobilier extérieur", hint:"Bancs, poubelles, abris"}
+    {n:"Mobilier extérieur", hint:"Bancs, poubelles, abris"},
+    {n:"Quais et portes sectionnelles", hint:"Niveleurs, butoirs, portes motorisées", hse:true}
   ]},
   null, // id 9 libre (thème fusionné)
   {id:10, name:"Sûreté / Contrôle d'accès", short:"Sûreté", icon:"🔐", equips:[
@@ -1909,6 +2025,7 @@ let S = {
   coverPhoto: null,
   capex: {},       // {domainId: {ct:'', mt:'', lt:''}}
   registre: {},    // {rowKey: {date:'', conf:''}}
+  pec: {},         // prise en charge : passation, juridique, ESG, plan d'actions
   tv: 2            // version de la liste des thèmes
 };
 
@@ -2022,6 +2139,7 @@ function saveState(){
   setLocalLastMod(Date.now());
   if(typeof renderAuditSelect === 'function') renderAuditSelect();
   if(typeof updateNavCounts === 'function') updateNavCounts();
+  if(typeof updateTabBadges === 'function') updateTabBadges();
   // Push vers Firebase Cloud si connecté
   scheduleCloudPush();
 }
@@ -2658,7 +2776,7 @@ function upgradeAuditParts(terrain, capex, tv){
 // ============================================================
 // ICÔNES — Lucide (licence ISC, https://lucide.dev)
 // ============================================================
-const ICON_SVG = {"clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/> <path d=\"M12 11h4\"/> <path d=\"M12 16h4\"/> <path d=\"M8 11h.01\"/> <path d=\"M8 16h.01\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/> <path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>", "file-search": "<path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3\"/> <path d=\"m9 18-1.5-1.5\"/> <circle cx=\"5\" cy=\"14\" r=\"3\"/>", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "file-warning": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/> <path d=\"M12 9v4\"/> <path d=\"M12 17h.01\"/>", "gauge": "<path d=\"m12 14 4-4\"/> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/> <path d=\"M12 7v5l4 2\"/>", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/> <path d=\"M10 6h4\"/> <path d=\"M10 10h4\"/> <path d=\"M10 14h4\"/> <path d=\"M10 18h4\"/>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "network": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/> <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/> <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/> <path d=\"M12 12V8\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>", "thermometer": "<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>", "arrow-up-down": "<path d=\"m21 16-4 4-4-4\"/> <path d=\"M17 20V4\"/> <path d=\"m3 8 4-4 4 4\"/> <path d=\"M7 4v16\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "hard-hat": "<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\"/> <path d=\"M14 6a6 6 0 0 1 6 6v3\"/> <path d=\"M4 15v-3a6 6 0 0 1 6-6\"/> <rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\"/>", "door-open": "<path d=\"M13 4h3a2 2 0 0 1 2 2v14\"/> <path d=\"M2 20h3\"/> <path d=\"M13 20h9\"/> <path d=\"M10 12v.01\"/> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\"/>", "accessibility": "<circle cx=\"16\" cy=\"4\" r=\"1\"/> <path d=\"m18 19 1-7-6 1\"/> <path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/> <path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/> <path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/>", "trees": "<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/> <path d=\"M7 16v6\"/> <path d=\"M13 19v3\"/> <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>", "square-parking": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M9 17V7h4a3 3 0 0 1 0 6H9\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M18 17V9\"/> <path d=\"M13 17V5\"/> <path d=\"M8 17v-3\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/> <circle cx=\"9\" cy=\"9\" r=\"2\"/> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "sheet": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/> <line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\"/> <line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\"/> <line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\"/> <line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\"/>", "file-plus-2": "<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\"/> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M3 15h6\"/> <path d=\"M6 12v6\"/>", "files": "<path d=\"M20 7h-3a2 2 0 0 1-2-2V2\"/> <path d=\"M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z\"/> <path d=\"M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8\"/>", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/> <polyline points=\"7 10 12 15 17 10\"/> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>", "git-merge": "<circle cx=\"18\" cy=\"18\" r=\"3\"/> <circle cx=\"6\" cy=\"6\" r=\"3\"/> <path d=\"M6 21V9a9 9 0 0 0 9 9\"/>", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>"};
+const ICON_SVG = {"file-pen-line": "<path d=\"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2\"/> <path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/> <path d=\"M8 18h1\"/>", "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/> <path d=\"M12 11h4\"/> <path d=\"M12 16h4\"/> <path d=\"M8 11h.01\"/> <path d=\"M8 16h.01\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/> <path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>", "file-search": "<path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3\"/> <path d=\"m9 18-1.5-1.5\"/> <circle cx=\"5\" cy=\"14\" r=\"3\"/>", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "file-warning": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/> <path d=\"M12 9v4\"/> <path d=\"M12 17h.01\"/>", "gauge": "<path d=\"m12 14 4-4\"/> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/> <path d=\"M12 7v5l4 2\"/>", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/> <path d=\"M10 6h4\"/> <path d=\"M10 10h4\"/> <path d=\"M10 14h4\"/> <path d=\"M10 18h4\"/>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "network": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/> <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/> <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/> <path d=\"M12 12V8\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>", "thermometer": "<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>", "arrow-up-down": "<path d=\"m21 16-4 4-4-4\"/> <path d=\"M17 20V4\"/> <path d=\"m3 8 4-4 4 4\"/> <path d=\"M7 4v16\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "hard-hat": "<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\"/> <path d=\"M14 6a6 6 0 0 1 6 6v3\"/> <path d=\"M4 15v-3a6 6 0 0 1 6-6\"/> <rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\"/>", "door-open": "<path d=\"M13 4h3a2 2 0 0 1 2 2v14\"/> <path d=\"M2 20h3\"/> <path d=\"M13 20h9\"/> <path d=\"M10 12v.01\"/> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\"/>", "accessibility": "<circle cx=\"16\" cy=\"4\" r=\"1\"/> <path d=\"m18 19 1-7-6 1\"/> <path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/> <path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/> <path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/>", "trees": "<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/> <path d=\"M7 16v6\"/> <path d=\"M13 19v3\"/> <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>", "square-parking": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M9 17V7h4a3 3 0 0 1 0 6H9\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M18 17V9\"/> <path d=\"M13 17V5\"/> <path d=\"M8 17v-3\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/> <circle cx=\"9\" cy=\"9\" r=\"2\"/> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "sheet": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/> <line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\"/> <line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\"/> <line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\"/> <line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\"/>", "file-plus-2": "<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\"/> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M3 15h6\"/> <path d=\"M6 12v6\"/>", "files": "<path d=\"M20 7h-3a2 2 0 0 1-2-2V2\"/> <path d=\"M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z\"/> <path d=\"M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8\"/>", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/> <polyline points=\"7 10 12 15 17 10\"/> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>", "git-merge": "<circle cx=\"18\" cy=\"18\" r=\"3\"/> <circle cx=\"6\" cy=\"6\" r=\"3\"/> <path d=\"M6 21V9a9 9 0 0 0 9 9\"/>", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>"};
 function ic(name){
   var p = ICON_SVG[name];
   return p ? '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>' : '';
@@ -2693,7 +2811,7 @@ function updateNavCounts(){
     var el = document.getElementById('chk-' + (11 + t));
     if(!el) return;
     var dom = DOMAINS[did], d = S.terrain[String(did)], n = 0;
-    if(d) Object.values(d.equips || {}).forEach(function(e){ if(e && (e.etat || e.crit)) n++; });
+    if(d) Object.values(d.equips || {}).forEach(function(e){ if(e && (e.etat || e.crit || e.na)) n++; });
     el.textContent = n ? n + '/' + dom.equips.length : '';
     el.classList.toggle('full', n === dom.equips.length);
   });
@@ -2743,11 +2861,12 @@ function buildActionList(terrain){
     var equipList = getDomainEquipList(dom);
     Object.entries(dData.equips||{}).forEach(function(entry){
       var eid = entry[0], eq = entry[1];
-      if(!eq || !(eq.etat >= 2)) return;            // Bon ou non noté : exclu
+      if(!eq || eq.na || !(eq.etat >= 2)) return;   // Bon, non noté, sans objet ou non visité : exclu
       var crit = eq.crit || 0;
       var prio = crit === 3 ? 1 : crit === 2 ? 2 : 3;
       list.push({
         hse: isHSEEquip(dom.id, Number(eid)),
+        key: dom.id + '_' + eid,
         domId: dom.id, domaine: dom.name, icon: dom.icon || '',
         equip: equipList[eid] ? equipList[eid].n : '—',
         loc: dData.loc || '', obs: eq.obs || '',
@@ -2850,7 +2969,8 @@ function buildSynthese(){
         <span class="action-badge badge-${a.prio===1?'urg':a.prio===2?'imp':'surv'}">${a.label}</span>
         <div>
           <div class="action-text">${a.hse?'<span class="hse-tag" style="margin-right:6px">HSE</span>':''}${esc(a.equip)} <span style="color:var(--text3);font-weight:400;font-size:12px">· ${esc(a.domaine)} · ${a.etat===3?'Mauvais':'Moyen'}</span></div>
-          <div class="action-loc">${a.loc?'📍 '+esc(a.loc):''} ${a.obs?'— '+esc(a.obs.substring(0,80))+(a.obs.length>80?'…':''):''}</div>
+          <div class="action-loc">${a.loc?esc(a.loc)+' ':''}${a.obs?'— '+esc(a.obs.substring(0,120))+(a.obs.length>120?'…':''):''}</div>
+          ${actionMetaHTML(a)}
         </div>
       </div>`).join('');
   }
@@ -2948,7 +3068,10 @@ function pdfImageFit(doc, src, x, y, w, h, mode){
 // Un thème a du contenu s'il a au moins un état, une criticité, une observation ou une photo
 function equipHasContent(eq){
   if(!eq) return false;
-  return !!(eq.etat || eq.crit || (eq.obs && String(eq.obs).trim()) || (eq.photos && eq.photos.some(function(p){ return p; })));
+  var obs = eq.obs && String(eq.obs).trim();
+  if(eq.na === 'so') return !!obs;              // « sans objet » : imprimé seulement s'il y a une remarque
+  var inv = eq.inv || {};
+  return !!(eq.etat || eq.crit || obs || eq.na === 'nv' || Object.keys(inv).some(function(k){ return inv[k]; }) || (eq.photos && eq.photos.some(function(p){ return p; })));
 }
 function domainHasContent(dData){
   if(!dData) return false;
@@ -2959,10 +3082,339 @@ function domainHasContent(dData){
   });
 }
 
+// ============================================================
+// RAPPORT WORD (.docx) — fabriqué dans l'appli, sans bibliothèque ni serveur
+// Le contenu est celui du PDF : buildPDF() le relève au passage (mode « relevé »),
+// puis il est réécrit ici en WordprocessingML, zippé sans compression.
+// ============================================================
+var _rec = null;
+function recPush(o){ if(_rec) _rec.push(o); }
+
+function generateDOCX(){
+  var btns = Array.from(document.querySelectorAll('.btn-word'));
+  var labels = btns.map(function(b){ return b.innerHTML; });
+  btns.forEach(function(b){ b.textContent = 'Génération…'; b.disabled = true; });
+  loadJsPDF(function(){
+    try{
+      _rec = [];
+      buildPDF();                       // relève le contenu sans télécharger le PDF
+      var model = _rec;
+      _rec = null;
+      var blob = docxBuild(model);
+      var site = (S.adminData['a-site'] || 'Site').replace(/[^a-zA-Z0-9]/g, '_').substring(0, 30);
+      var d = S.adminData['a-drapport'] || new Date().toISOString().slice(0, 10);
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Mus B._AuditTech_' + site + '_' + d + '.docx';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    }catch(e){
+      _rec = null;
+      alert('Erreur Word : ' + e.message);
+    }finally{
+      btns.forEach(function(b, k){ b.innerHTML = labels[k]; b.disabled = false; });
+    }
+  });
+}
+
+// ---------- Écriture WordprocessingML ----------
+var DOCX_FONT = 'Roboto';              // police de l'identité TELMMA ; Word la remplace si elle n'est pas installée
+var DOCX_INK = '1E2A35', DOCX_ACCENT = 'E8590C', DOCX_MUTED = '5B6875', DOCX_LINE = 'D5DBE1', DOCX_SHADE = 'F1F3F5';
+var DOCX_W = 9638;                     // largeur utile A4 en twips (21 cm − 2 × 2 cm)
+
+function xmlEsc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+}
+// Le PDF remplace « » par << >> (police limitée) : on rétablit les guillemets français
+function docxTxt(s){
+  return String(s == null ? '' : s).replace(/<<\s?/g, '« ').replace(/\s?>>/g, ' »');
+}
+function dRun(text, o){
+  o = o || {};
+  var pr = (o.b ? '<w:b/>' : '') + (o.i ? '<w:i/>' : '') + (o.color ? '<w:color w:val="' + o.color + '"/>' : '') + (o.sz ? '<w:sz w:val="' + o.sz + '"/><w:szCs w:val="' + o.sz + '"/>' : '');
+  var parts = docxTxt(text).split(/\r?\n/);
+  return '<w:r>' + (pr ? '<w:rPr>' + pr + '</w:rPr>' : '') + parts.map(function(t, k){
+    return (k ? '<w:br/>' : '') + '<w:t xml:space="preserve">' + xmlEsc(t) + '</w:t>';
+  }).join('') + '</w:r>';
+}
+function dPara(runs, o){
+  o = o || {};
+  var pr = (o.style ? '<w:pStyle w:val="' + o.style + '"/>' : '') + (o.keep ? '<w:keepNext/>' : '') + (o.pageBreak ? '<w:pageBreakBefore/>' : '')
+    + (o.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shade + '"/>' : '')
+    + (o.border ? '<w:pBdr><w:left w:val="single" w:sz="24" w:space="8" w:color="' + o.border + '"/></w:pBdr>' : '')
+    + (o.after != null ? '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + o.after + '"/>' : '')
+    + (o.ind ? '<w:ind w:left="' + o.ind + '" w:right="' + o.ind + '"/>' : '')
+    + (o.jc ? '<w:jc w:val="' + o.jc + '"/>' : '');
+  return '<w:p>' + (pr ? '<w:pPr>' + pr + '</w:pPr>' : '') + (runs || '') + '</w:p>';
+}
+function dCell(content, width, o){
+  o = o || {};
+  return '<w:tc><w:tcPr><w:tcW w:w="' + width + '" w:type="dxa"/>' + (o.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shade + '"/>' : '') + (o.vAlign ? '<w:vAlign w:val="' + o.vAlign + '"/>' : '') + '</w:tcPr>' + (content || dPara('')) + '</w:tc>';
+}
+function dTable(rowsXml, widths, o){
+  o = o || {};
+  var b = o.noBorders ? '<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/><w:right w:val="nil"/><w:insideH w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/><w:insideV w:val="nil"/></w:tblBorders>'
+    : '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/><w:left w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/><w:bottom w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/><w:right w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/><w:insideH w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/><w:insideV w:val="single" w:sz="4" w:color="' + DOCX_LINE + '"/></w:tblBorders>';
+  return '<w:tbl><w:tblPr><w:tblW w:w="' + DOCX_W + '" w:type="dxa"/><w:tblLayout w:type="fixed"/>' + b
+    + '<w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>'
+    + '<w:tblGrid>' + widths.map(function(w){ return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>' + rowsXml + '</w:tbl>' + dPara('', {after:120});
+}
+function dRow(cells, o){
+  o = o || {};
+  return '<w:tr><w:trPr><w:cantSplit/>' + (o.header ? '<w:tblHeader/>' : '') + '</w:trPr>' + cells + '</w:tr>';
+}
+function docxWidths(n, total){
+  var w = [], base = Math.floor(total / n);
+  for(var i = 0; i < n; i++) w.push(base);
+  w[n - 1] += total - base * n;
+  return w;
+}
+
+// ---------- Images ----------
+function docxImageBytes(src){
+  var m = /^data:image\/(png|jpe?g);base64,(.*)$/i.exec(src || '');
+  if(!m) return null;
+  var bin = atob(m[2]), u = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return {ext: /png/i.test(m[1]) ? 'png' : 'jpeg', bytes: u};
+}
+// cx, cy en EMU (1 cm = 360000) ; crop = {l,t,r,b} en millièmes de pourcent
+function dImage(ctx, src, cx, cy, crop){
+  var img = docxImageBytes(src);
+  if(!img) return '';
+  var n = ctx.media.length + 1, rid = 'rIdImg' + n;
+  ctx.media.push({name: 'image' + n + '.' + img.ext, bytes: img.bytes, rid: rid, ext: img.ext});
+  var src2 = crop ? '<a:srcRect l="' + crop.l + '" t="' + crop.t + '" r="' + crop.r + '" b="' + crop.b + '"/>' : '';
+  return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + n + '" name="Photo ' + n + '"/>'
+    + '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+    + '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>'
+    + '<pic:nvPicPr><pic:cNvPr id="' + n + '" name="Photo ' + n + '"/><pic:cNvPicPr/></pic:nvPicPr>'
+    + '<pic:blipFill><a:blip r:embed="' + rid + '"/>' + src2 + '<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+    + '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+    + '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+}
+// Taille « contenue » dans une boîte (EMU)
+function fitBox(w, h, boxW, boxH){
+  if(!w || !h) return {cx: boxW, cy: boxH};
+  var r = Math.min(boxW / w, boxH / h);
+  return {cx: Math.round(w * r), cy: Math.round(h * r)};
+}
+
+// ---------- Document ----------
+function docxBuild(model){
+  var ctx = {media: []}, body = [], firstH1 = true, rowsBuf = [], photoBuf = [];
+  var LABEL_W = 3200;
+
+  function flushRows(){
+    if(!rowsBuf.length) return;
+    body.push(dTable(rowsBuf.map(function(r){
+      return dRow(dCell(dPara(dRun(r.l, {color: DOCX_MUTED, sz: 18}), {after: 0}), LABEL_W)
+        + dCell(dPara(dRun(r.v == null || r.v === '' ? '—' : r.v, {i: r.alt, sz: 19}), {after: 0}), DOCX_W - LABEL_W));
+    }).join(''), [LABEL_W, DOCX_W - LABEL_W], {noBorders: true}));
+    rowsBuf = [];
+  }
+  function flushPhotos(){
+    if(!photoBuf.length) return;
+    var colW = Math.floor(DOCX_W / 2), boxW = 2880000, boxH = 2160000; // 8 × 6 cm
+    var rows = '';
+    for(var i = 0; i < photoBuf.length; i += 2){
+      var cells = '';
+      for(var k = 0; k < 2; k++){
+        var ph = photoBuf[i + k];
+        if(!ph){ cells += dCell(dPara(''), colW); continue; }
+        var sz = fitBox(ph.w, ph.h, boxW, boxH);
+        cells += dCell(dPara(dImage(ctx, ph.src, sz.cx, sz.cy), {jc: 'center', after: 40}) + dPara(dRun(ph.caption || '', {sz: 16, color: DOCX_MUTED}), {jc: 'center', after: 0}), colW, {vAlign: 'top'});
+      }
+      rows += dRow(cells);
+    }
+    body.push(dTable(rows, [colW, DOCX_W - colW], {noBorders: true}));
+    photoBuf = [];
+  }
+  function flush(){ flushRows(); flushPhotos(); }
+
+  model.forEach(function(it){
+    if(it.t !== 'row') flushRows();
+    if(it.t !== 'photo') flushPhotos();
+    switch(it.t){
+      case 'cover': body.push(docxCover(ctx, it)); firstH1 = false; break;
+      case 'h1':
+        body.push(dPara(dRun(it.text), {style: 'Heading1', pageBreak: !firstH1}));
+        firstH1 = false;
+        break;
+      case 'h2': body.push(dPara(dRun(it.text), {style: 'Heading2'})); break;
+      case 'p': body.push(dPara(dRun(it.text))); break;
+      case 'loc': body.push(dPara(dRun('Localisation : ', {b: true}) + dRun(it.text), {shade: 'FDEFE6', border: DOCX_ACCENT, after: 160})); break;
+      case 'note': body.push(dPara(dRun((it.title || 'Commentaire') + '\n', {b: true, color: DOCX_ACCENT, sz: 18}) + dRun(it.text), {shade: DOCX_SHADE, border: DOCX_INK, after: 200})); break;
+      case 'row': rowsBuf.push(it); break;
+      case 'photo': photoBuf.push(it); break;
+      case 'table':
+        var n = Math.max((it.head || []).length, 1), widths = docxWidths(n, DOCX_W);
+        if(it.widths){ // largeurs du PDF (mm) converties, la dernière colonne prend le reste
+          var tw = 0; widths = it.widths.slice(0, n).map(function(mm){ var t = Math.round(mm * 56.7); tw += t; return t; });
+          while(widths.length < n) widths.push(0);
+          var rest = DOCX_W - tw, free = widths.filter(function(x){ return !x; }).length;
+          widths = widths.map(function(x){ return x || Math.max(600, Math.floor(rest / Math.max(free, 1))); });
+          var sum = widths.reduce(function(a, b){ return a + b; }, 0);
+          widths = widths.map(function(x){ return Math.round(x * DOCX_W / sum); });
+        }
+        var fs = n >= 7 ? 14 : n >= 5 ? 16 : 17;   // tableaux larges : texte plus petit pour éviter les mots coupés
+        var head = dRow((it.head || []).map(function(h, k){ return dCell(dPara(dRun(h, {b: true, color: 'FFFFFF', sz: fs}), {after: 0}), widths[k], {shade: DOCX_INK}); }).join(''), {header: true});
+        var bodyRows = (it.body || []).map(function(r){
+          return dRow(r.slice(0, n).map(function(c, k){ return dCell(dPara(dRun(c, {sz: fs}), {after: 0}), widths[k]); }).join(''));
+        }).join('');
+        body.push(dTable(head + bodyRows, widths));
+        break;
+    }
+  });
+  flush();
+
+  var site = (S.adminData['a-site'] || 'Site');
+  var sect = '<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="11906" w:h="16838"/>'
+    + '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr>';
+  var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+  var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS + '><w:body>' + body.join('') + sect + '</w:body></w:document>';
+
+  var footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '>'
+    + dPara(dRun('AuditTech — ' + site + ' — document confidentiel', {sz: 15, color: DOCX_MUTED})
+      + '<w:r><w:rPr><w:sz w:val="15"/><w:color w:val="' + DOCX_MUTED + '"/></w:rPr><w:tab/><w:t xml:space="preserve">Page </w:t></w:r>'
+      + '<w:r><w:rPr><w:sz w:val="15"/><w:color w:val="' + DOCX_MUTED + '"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="15"/><w:color w:val="' + DOCX_MUTED + '"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>'
+      + '<w:r><w:rPr><w:sz w:val="15"/><w:color w:val="' + DOCX_MUTED + '"/></w:rPr><w:t xml:space="preserve"> / </w:t></w:r>'
+      + '<w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:instrText xml:space="preserve"> NUMPAGES </w:instrText></w:r><w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="15"/><w:color w:val="' + DOCX_MUTED + '"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>',
+      {style: 'Footer'})
+    + '</w:ftr>';
+
+  var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+    + '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + DOCX_FONT + '" w:hAnsi="' + DOCX_FONT + '" w:eastAsia="' + DOCX_FONT + '" w:cs="' + DOCX_FONT + '"/><w:color w:val="' + DOCX_INK + '"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="fr-FR"/></w:rPr></w:rPrDefault>'
+    + '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
+    + '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
+    + '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="80"/></w:pPr><w:rPr><w:b/><w:sz w:val="52"/><w:szCs w:val="52"/></w:rPr></w:style>'
+    + '<w:style w:type="paragraph" w:styleId="Subtitle"><w:name w:val="Subtitle"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="360"/></w:pPr><w:rPr><w:color w:val="' + DOCX_ACCENT + '"/><w:sz w:val="24"/></w:rPr></w:style>'
+    + '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="' + DOCX_ACCENT + '"/></w:pBdr><w:spacing w:before="0" w:after="240"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="34"/><w:szCs w:val="34"/></w:rPr></w:style>'
+    + '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="100"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="' + DOCX_ACCENT + '"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>'
+    + '<w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/><w:pPr><w:tabs><w:tab w:val="right" w:pos="' + DOCX_W + '"/></w:tabs><w:spacing w:after="0"/></w:pPr></w:style>'
+    + '</w:styles>';
+
+  var settingsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:updateFields w:val="true"/><w:defaultTabStop w:val="709"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>';
+  var now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  var coreXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+    + '<dc:title>' + xmlEsc('Rapport d\'audit technique — ' + site) + '</dc:title><dc:creator>' + xmlEsc(S.auditor || 'Mus B.') + '</dc:creator>'
+    + '<dcterms:created xsi:type="dcterms:W3CDTF">' + now + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + now + '</dcterms:modified></cp:coreProperties>';
+  var types = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+    + '<Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/>'
+    + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+    + '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+    + '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>'
+    + '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>'
+    + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>';
+  var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+    + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
+  var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    + '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+    + '<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>'
+    + '<Relationship Id="rIdFooter" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>'
+    + ctx.media.map(function(m){ return '<Relationship Id="' + m.rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + m.name + '"/>'; }).join('')
+    + '</Relationships>';
+
+  var enc = new TextEncoder();
+  var files = [
+    {name: '[Content_Types].xml', data: enc.encode(types)},
+    {name: '_rels/.rels', data: enc.encode(rootRels)},
+    {name: 'docProps/core.xml', data: enc.encode(coreXml)},
+    {name: 'word/document.xml', data: enc.encode(documentXml)},
+    {name: 'word/styles.xml', data: enc.encode(stylesXml)},
+    {name: 'word/settings.xml', data: enc.encode(settingsXml)},
+    {name: 'word/footer1.xml', data: enc.encode(footerXml)},
+    {name: 'word/_rels/document.xml.rels', data: enc.encode(docRels)}
+  ].concat(ctx.media.map(function(m){ return {name: 'word/media/' + m.name, data: m.bytes}; }));
+  return new Blob([zipStore(files)], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
+// Page de garde
+function docxCover(ctx, c){
+  var h = dPara(dRun('Rapport d\'audit technique d\'immeuble', {color: DOCX_ACCENT, b: true, sz: 20}), {after: 120})
+    + dPara(dRun(c.site), {style: 'Title'})
+    + dPara(dRun(c.address || ''), {style: 'Subtitle'});
+  var rows = [['Auditeur / gestionnaire', c.auditor], ['Date de visite', c.dVisite], ['Date du rapport', c.dRapport], ['Surface', c.surface], ['Année de construction', c.annee]];
+  var LW = 3200;
+  h += dTable(rows.map(function(r){
+    return dRow(dCell(dPara(dRun(r[0], {color: DOCX_MUTED, sz: 18}), {after: 0}), LW) + dCell(dPara(dRun(r[1] || '—', {b: true, sz: 19}), {after: 0}), DOCX_W - LW));
+  }).join(''), [LW, DOCX_W - LW], {noBorders: true});
+  if(c.photo){
+    // Même cadrage que le PDF : cadre rempli, recadré au centre
+    var boxW = 6120000, boxH = 3240000, crop = null; // 17 × 9 cm
+    if(c.pw && c.ph){
+      var ir = c.pw / c.ph, br = boxW / boxH;
+      if(ir > br){ var keep = br / ir; var side = Math.round((1 - keep) / 2 * 100000); crop = {l: side, r: side, t: 0, b: 0}; }
+      else { var keepH = ir / br; var tb = Math.round((1 - keepH) / 2 * 100000); crop = {l: 0, r: 0, t: tb, b: tb}; }
+    }
+    h += dPara(dImage(ctx, c.photo, boxW, boxH, crop), {jc: 'center', after: 240});
+  }
+  var cells = '';
+  [['Note technique', c.tech], ['Note de risque HSE', c.hse]].forEach(function(n){
+    var v = n[1] || {};
+    cells += dCell(dPara(dRun(n[0], {b: true, color: DOCX_ACCENT, sz: 18}), {after: 60})
+      + dPara(dRun(v.note || '—', {b: true, sz: 44}) + dRun(v.pct != null ? '   ' + v.pct + ' %' : '', {sz: 24}), {after: 40})
+      + dPara(dRun(v.lbl || '', {sz: 18}), {after: 0})
+      + (v.extra ? dPara(dRun(v.extra, {sz: 16, color: DOCX_MUTED}), {after: 0}) : ''), Math.floor(DOCX_W / 2), {shade: DOCX_SHADE});
+  });
+  h += dTable(dRow(cells), [Math.floor(DOCX_W / 2), DOCX_W - Math.floor(DOCX_W / 2)]);
+  return h;
+}
+
+// ---------- Zip sans compression (format « stored ») ----------
+var _crcTable = null;
+function crc32(u){
+  if(!_crcTable){
+    _crcTable = new Uint32Array(256);
+    for(var n = 0; n < 256; n++){ var c = n; for(var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; _crcTable[n] = c >>> 0; }
+  }
+  var crc = 0xFFFFFFFF;
+  for(var i = 0; i < u.length; i++) crc = _crcTable[(crc ^ u[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files){
+  var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+  var d = new Date(), dosTime = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dosDate = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  files.forEach(function(f){
+    var name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    var lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true); lh.setUint32(14, crc, true);
+    lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), name, data);
+    var ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+    ch.setUint16(12, dosTime, true); ch.setUint16(14, dosDate, true); ch.setUint32(16, crc, true);
+    ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+    ch.setUint16(30, 0, true); ch.setUint16(32, 0, true); ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + data.length;
+  });
+  var cdSize = central.reduce(function(a, b){ return a + b.length; }, 0);
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]));
+}
+
 function buildPDF(){
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   const W=210,H=297,ML=18,MR=18,MT=20,CW=174;
+  // Mode « relevé » pour le rapport Word : chaque tableau est noté au passage
+  if(_rec){
+    var _origAT = doc.autoTable;
+    doc.autoTable = function(o){
+      var cs = o.columnStyles || {}, n = (o.head && o.head[0] || []).length, widths = [], any = false;
+      for(var k = 0; k < n; k++){ var cw = cs[k] && cs[k].cellWidth; widths.push(typeof cw === 'number' ? cw : 0); if(typeof cw === 'number') any = true; }
+      recPush({t:'table', head:(o.head && o.head[0]) || [], widths: any ? widths : null,
+        body:(o.body || []).map(function(r){ return r.map(function(c){ return c && typeof c === 'object' ? (c.content != null ? c.content : '') : c; }); })});
+      return _origAT.call(doc, o);
+    };
+  }
 
   // Palette Mus B.
   const CORA=[245,129,58];
@@ -3010,12 +3462,12 @@ function buildPDF(){
   var domDone=Object.keys(S.terrain).length;
 
   function getNote(s){
-    if(s===null)return {note:'--',lbl:'Non evalue',col:CGRIS};
-    if(s>=85)return {note:'A',lbl:'Tres bon etat',col:CVERT};
-    if(s>=70)return {note:'B',lbl:'Bon etat general',col:[76,153,0]};
-    if(s>=55)return {note:'C',lbl:'Etat moyen - vigilance requise',col:CORANGE};
-    if(s>=40)return {note:'D',lbl:'Etat degrade - actions a planifier',col:[200,80,20]};
-    return {note:'E',lbl:'Etat critique - interventions urgentes',col:CROUGE};
+    if(s===null)return {note:'--',lbl:'Non évalué',col:CGRIS};
+    if(s>=85)return {note:'A',lbl:'Très bon état',col:CVERT};
+    if(s>=70)return {note:'B',lbl:'Bon état général',col:[76,153,0]};
+    if(s>=55)return {note:'C',lbl:'État moyen - vigilance requise',col:CORANGE};
+    if(s>=40)return {note:'D',lbl:'État dégradé - actions à planifier',col:[200,80,20]};
+    return {note:'E',lbl:'État critique - interventions urgentes',col:CROUGE};
   }
   var notation=getNote(score);
 
@@ -3104,14 +3556,21 @@ function buildPDF(){
   // Calcul note HSE
   var hsePct2 = calcHSEScore();
   function getHSENotePDF(pct){
-    if(pct===null) return {note:'—',lbl:'Non evalue',col:CGRIS};
+    if(pct===null) return {note:'—',lbl:'Non évalué',col:CGRIS};
     if(pct<=20) return {note:'A',lbl:'Risque faible',col:CVERT};
-    if(pct<=40) return {note:'B',lbl:'Risque modere',col:[76,153,0]};
+    if(pct<=40) return {note:'B',lbl:'Risque modéré',col:[76,153,0]};
     if(pct<=60) return {note:'C',lbl:'Risque significatif',col:CORANGE};
-    if(pct<=75) return {note:'D',lbl:'Risque eleve',col:[200,80,20]};
+    if(pct<=75) return {note:'D',lbl:'Risque élevé',col:[200,80,20]};
     return {note:'E',lbl:'Risque critique',col:CROUGE};
   }
   var hseNotation = getHSENotePDF(hsePct2);
+  if(_rec){
+    var _cpw=0,_cph=0; if(S.coverPhoto){ try{ var _pr=doc.getImageProperties(S.coverPhoto); _cpw=_pr.width; _cph=_pr.height; }catch(e){} }
+    recPush({t:'cover', site:site, address:S.adminData['a-address']||'', auditor:auditor, dVisite:fmtDate(dVisite), dRapport:fmtDate(dRapport),
+      surface:surface&&surface!='--'?surface+' m²':'—', annee:annee, photo:S.coverPhoto||null, pw:_cpw, ph:_cph,
+      tech:{note:notation.note, pct:score, lbl:notation.lbl, extra:urgent+' action(s) urgente(s), '+important+' importante(s)'},
+      hse:{note:hseNotation.note, pct:hsePct2, lbl:hseNotation.lbl}});
+  }
 
   // ── ZONE DOUBLE NOTE : Technique (gauche) + HSE Risque (droite) ──────────
   // Deux blocs côte à côte, hauteur 78px, largeur totale CW
@@ -3236,9 +3695,11 @@ function buildPDF(){
     doc.setTextColor(232,101,10);doc.setFontSize(9);doc.setFont('helvetica','bold');
     doc.text(pdfTxt(t),ML+5,my+5.5);
     my+=13;
+    recPush({t:'h2', text:t});
   }
 
   function mPar(t){
+    recPush({t:'p', text:t});
     doc.setTextColor(40,38,35);doc.setFontSize(8);doc.setFont('helvetica','normal');
     var lines=doc.splitTextToSize(pdfTxt(t),CW);
     doc.text(lines,ML,my);
@@ -3280,10 +3741,10 @@ function buildPDF(){
   mPar(pdfTxt("L'état technique du bâtiment et des équipements est évalué à partir de 2 critères indépendants : l'état et la criticité, évalués de 1 à 3. L'état et la criticité peuvent être dissociés : un équipement en mauvais état (3) peut être critérié 1 ou 2 si le risque immédiat est limité."));
 
   doc.autoTable({startY:my,margin:{left:ML,right:MR},
-    head:[['Valeur','Etat','Description']],
-    body:[['1','Bon','Equipement en bon etat de fonctionnement, pas d\'intervention previsible'],
-          ['2','Moyen','Etat d\'usure ou degradation partielle, maintenance preventive conseillee'],
-          ['3','Mauvais','Equipement defaillant ou fortement degrade, intervention necessaire']],
+    head:[['Valeur','État','Description']],
+    body:[['1','Bon','Équipement en bon état de fonctionnement, pas d\'intervention prévisible'],
+          ['2','Moyen','État d\'usure ou dégradation partielle, maintenance préventive conseillée'],
+          ['3','Mauvais','Équipement défaillant ou fortement dégradé, intervention nécessaire']],
     theme:'grid',
     headStyles:{fillColor:CORA,textColor:[255,255,255],fontStyle:'bold',fontSize:8,cellPadding:3},
     columnStyles:{0:{cellWidth:14,halign:'center',fontStyle:'bold'},1:{cellWidth:24,fontStyle:'bold'},2:{fontSize:7}},
@@ -3299,10 +3760,10 @@ function buildPDF(){
   my=doc.lastAutoTable.finalY+6;
 
   doc.autoTable({startY:my,margin:{left:ML,right:MR},
-    head:[['Valeur','Criticite','Description']],
-    body:[['1','Sans criticite','Aucun risque particulier en termes de cout, securite ou delai'],
-          ['2','Criticite moyenne','Pourra necessiter une action a moyen terme'],
-          ['3','Criticite forte','Necessitera une action a court ou tres court terme']],
+    head:[['Valeur','Criticité','Description']],
+    body:[['1','Sans criticité','Aucun risque particulier en termes de coût, sécurité ou délai'],
+          ['2','Criticité moyenne','Pourra nécessiter une action à moyen terme'],
+          ['3','Criticité forte','Nécessitera une action à court ou très court terme']],
     theme:'grid',
     headStyles:{fillColor:CORA,textColor:[255,255,255],fontStyle:'bold',fontSize:8,cellPadding:3},
     columnStyles:{0:{cellWidth:14,halign:'center',fontStyle:'bold'},1:{cellWidth:30,fontStyle:'bold'},2:{fontSize:7}},
@@ -3321,13 +3782,13 @@ function buildPDF(){
   mPar(pdfTxt("La note globale est calculée à partir de l'ensemble des équipements inspectés, combinant l'état (coeff. 60%) et la criticité inversée (coeff. 40%). Plus le score est élevé, meilleur est l'état de l'actif."));
 
   doc.autoTable({startY:my,margin:{left:ML,right:MR},
-    head:[['Note','Score','Signification','Actions recommandees']],
+    head:[['Note','Score','Signification','Actions recommandées']],
     body:[
-      ['A','85% et +','Tres bon etat general','Maintenance preventive standard'],
-      ['B','70 - 84%','Bon etat general','Quelques points de vigilance a surveiller'],
-      ['C','55 - 69%','Etat moyen','Etablir un plan de maintenance renforce'],
-      ['D','40 - 54%','Etat degrade','Planifier des travaux de rehabilitation'],
-      ['E','< 40%','Etat critique','Interventions urgentes requises']
+      ['A','85 % et +','Très bon état général','Maintenance préventive standard'],
+      ['B','70 - 84 %','Bon état général','Quelques points de vigilance à surveiller'],
+      ['C','55 - 69 %','État moyen','Établir un plan de maintenance renforcé'],
+      ['D','40 - 54 %','État dégradé','Planifier des travaux de réhabilitation'],
+      ['E','< 40 %','État critique','Interventions urgentes requises']
     ],
     theme:'grid',
     headStyles:{fillColor:CORA,textColor:[255,255,255],fontStyle:'bold',fontSize:8,cellPadding:3},
@@ -3356,6 +3817,7 @@ function buildPDF(){
   var y=MT+28;
 
   function addSec(title){
+    recPush({t:'h2', text:title});
     if(y>H-40){doc.addPage();pdfHeader(doc,pdfTxt('Données administratives (suite)'),CORA,W,ML,MR);y=MT+28;}
     doc.setFillColor(254,240,230);doc.rect(ML,y,CW,7,'F');
     doc.setDrawColor(232,101,10);doc.setLineWidth(0.5);
@@ -3366,6 +3828,7 @@ function buildPDF(){
   }
 
   function addRow(lbl,val,alt){
+    recPush({t:'row', l:lbl, v:(val==null||val==='')?'':String(val), alt:!!alt});
     if(y>H-30){doc.addPage();pdfHeader(doc,pdfTxt('Données administratives (suite)'),CORA,W,ML,MR);y=MT+28;}
     doc.setTextColor(90,90,90);doc.setFontSize(8);doc.setFont('helvetica','normal');
     doc.text(pdfTxt(lbl),ML,y);
@@ -3435,7 +3898,65 @@ function buildPDF(){
   addRow('Gaz',S.adminData['a-f-gaz']);
   addRow('Réseau chaud/froid urbain',S.adminData['a-f-reseau']);
   if(S.adminData['a-obs-contrats'])addRow('Observations contrats',S.adminData['a-obs-contrats'],true);
-  if(S.adminData['a-docs-manq']){y+=4;addSec('Documents non disponibles');addRow('Documents manquants',S.adminData['a-docs-manq'],true);}
+  if(S.adminData['a-docs-manq']){y+=4;addSec('Autres documents non disponibles');addRow('Documents manquants',S.adminData['a-docs-manq'],true);}
+  // ---- Prise en charge ----
+  var PE=function(path){ var v=pecGet(path); return v===''||v==null?null:v; };
+  var pEur=function(n){ return n==null?'--':Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' ')+' EUR'; };
+  var need=function(h){ if(y>H-h){pdfFooter(doc,CORA,ML,MR,H,W);doc.addPage();pdfHeader(doc,pdfTxt('Données administratives (suite)'),CORA,W,ML,MR);y=MT+28;} };
+  var pTable=function(head,body,widths){
+    if(y>H-50){pdfFooter(doc,CORA,ML,MR,H,W);doc.addPage();pdfHeader(doc,pdfTxt('Données administratives (suite)'),CORA,W,ML,MR);y=MT+28;}
+    var cs={}; (widths||[]).forEach(function(w,k){ if(w) cs[k]={cellWidth:w}; });
+    doc.autoTable({startY:y,margin:{left:ML,right:MR},head:[head.map(pdfTxt)],body:body.map(function(r){return r.map(function(c){return pdfTxt(c==null||c===''?'--':String(c));});}),theme:'grid',
+      headStyles:{fillColor:[30,42,53],textColor:[255,255,255],fontStyle:'bold',fontSize:7.5,cellPadding:2.5},
+      bodyStyles:{fontSize:7.5,cellPadding:2.2,lineColor:CBORD,lineWidth:0.1},columnStyles:cs,alternateRowStyles:{fillColor:[247,248,250]}});
+    y=doc.lastAutoTable.finalY+6;
+  };
+  y+=4; need(80); addSec('Statut juridique');
+  addRow('Mandant',PE('jur.mandant')); if(PE('jur.mandantRep'))addRow('Représentant du mandant',PE('jur.mandantRep'));
+  addRow('Ancien gestionnaire',PE('jur.gestPrec'));
+  addRow('Prise d\'effet du mandat',PE('jur.datePrise')?fmtDate(PE('jur.datePrise')):null);
+  addRow('Régime de propriété',PE('jur.regime'));
+  if(PE('jur.lots'))addRow('Lots / tantièmes',PE('jur.lots'));
+  if(PE('jur.syndic')||PE('jur.syndicContact'))addRow('Syndic / AFUL / ASL',[PE('jur.syndic'),PE('jur.syndicContact')].filter(Boolean).join(' - '));
+  if(PE('jur.urba'))addRow('Urbanisme',PE('jur.urba'));
+  if(PE('jur.notes'))addRow('Observations',PE('jur.notes'),true);
+  var locs=(pecGet('locs')||[]).filter(function(r){return r&&(r.nom||r.surface);});
+  if(locs.length){ y+=2; need(80); addSec('Locataires ('+locs.length+')');
+    pTable(['Locataire','Lot','Surface m²','Activité','Bail','Fin','Annexe env.','Charges'],locs.map(function(r){return [r.nom,r.lot,r.surface,r.activite,r.type,r.fin?fmtDate(r.fin):'',r.annexe,r.pinel];}),[34,16,16,22,16,18,18]); }
+  var repRows=REPART_POSTES.map(function(r){ var v=PE('repart.p.'+r.k); return v?[r.l+(r.pinel?' (Pinel)':''),v,(r.pinel&&(v==='Preneur'||v==='Partagé')&&!/^Non/.test(PE('repart.pinel')||''))?'Non refacturable au preneur':'']:null; }).filter(Boolean);
+  if(repRows.length||PE('repart.pinel')||PE('repart.inventaire')){
+    y+=2; need(80); addSec('Répartition des travaux et des charges (bailleur / preneur)');
+    if(PE('repart.source'))addRow('Référence',PE('repart.source'));
+    addRow('Baux soumis au décret Pinel',PE('repart.pinel'));
+    if(repRows.length) pTable(['Poste','À la charge de','Point d\'attention'],repRows,[96,30]);
+    var pa=pinelAlerts(); if(pa.length) addRow('Alerte Pinel',pa.length+' poste(s) mis à la charge du preneur alors que l\'art. R.145-35 du Code de commerce l\'interdit (baux conclus ou renouvelés depuis le 5 novembre 2014).');
+    addRow('Inventaire des charges annexé',PE('repart.inventaire'));
+    addRow('État récapitulatif annuel transmis',PE('repart.recap'));
+    addRow('État des travaux sur 3 ans transmis',PE('repart.travaux3'));
+    if(PE('repart.bailleur'))addRow('Précisions bailleur',PE('repart.bailleur'),true);
+    if(PE('repart.preneur'))addRow('Précisions preneur',PE('repart.preneur'),true);
+  }
+  var ds=docStats(); y+=2; need(80); addSec('Passation - documents ('+ds.ok+' reçus, '+ds.manq+' manquants, '+ds.nr+' non renseignés)');
+  var dm=DOC_LIST.filter(function(d){return docApplies(d)&&pecGet('docs.'+d[0]+'.st')==='Manquant';});
+  if(dm.length) pTable(['Document manquant','Précision'],dm.map(function(d){return [d[1],pecGet('docs.'+d[0]+'.note')];}),[80]);
+  else addRow('Documents manquants',ds.nr?'Aucun signalé ('+ds.nr+' non renseignés)':'Aucun');
+  var keysN=(pecGet('keys')||[]).filter(function(r){return r&&r.objet&&r.remis!=='Oui';});
+  if(keysN.length) addRow('Clés et badges non remis',keysN.map(function(r){return r.objet+(r.qte?' ('+r.qte+')':'');}).join(', '));
+  var enc=(pecGet('encours')||[]).filter(function(r){return r&&r.statut!=='Clos'&&(r.objet||r.type);});
+  if(enc.length){ y+=2; need(80); addSec('En-cours repris'); pTable(['Type','Objet','Date','Statut','Montant'],enc.map(function(r){return [r.type,r.objet,r.date?fmtDate(r.date):'',r.statut,r.montant?pEur(num(r.montant)):''];}),[28,70,20,20]); }
+  var ass=(pecGet('assur')||[]).filter(function(r){return r&&(r.type||r.assureur);});
+  if(ass.length){ y+=2; need(80); addSec('Assurances'); pTable(['Type','Assureur','Police','Échéance','Attestation'],ass.map(function(r){return [r.type,r.assureur,r.police,r.echeance?fmtDate(r.echeance):'',r.attest];})); }
+  var esgRows=[['Surface tertiaire assujettie',PE('esg.surfTert')?PE('esg.surfTert')+' m²':null],['Déclaration OPERAT à jour',PE('esg.operat')],['Année de référence',PE('esg.anneeRef')],['Objectif',PE('esg.objectif')]];
+  var cr=num(pecGet('esg.consoRef')), cd=num(pecGet('esg.consoDer'));
+  if(cr&&cd!=null) esgRows.push(['Écart à la référence',((cd-cr)/cr*100).toFixed(1).replace('.',',')+' % (objectif 2030 : -40 %)']);
+  var pc=num(pecGet('esg.puissCvc'));
+  if(pc!=null) esgRows.push(['Décret BACS',pc>290?'Assujetti (plus de 290 kW, échéance 1er janvier 2025)':pc>70?'Assujetti (plus de 70 kW, échéance 1er janvier 2030)':'Non assujetti']);
+  esgRows.push(['GTB conforme',PE('esg.gtb')],['Points de recharge',PE('esg.irvePoints')],['Ombrières parking',PE('esg.ombr')],['Tri 5 / 7 flux',PE('esg.tri')],['Biodéchets',PE('esg.bio')]);
+  var sr=num(pecGet('esg.surfRef'))||num(S.adminData['a-surface']), en=num(pecGet('esg.energie')), ge=num(pecGet('esg.ges'));
+  if(sr&&en!=null) esgRows.push(['Intensité énergétique',(en/sr).toFixed(1).replace('.',',')+' kWh/m²/an']);
+  if(sr&&ge!=null) esgRows.push(['Intensité carbone',(ge/sr).toFixed(1).replace('.',',')+' kgCO2e/m²/an']);
+  esgRows=esgRows.filter(function(r){return r[1]!=null&&r[1]!=='';});
+  if(esgRows.length){ y+=2; need(80); addSec('Énergie et ESG'); esgRows.forEach(function(r){addRow(r[0],r[1]);}); }
 
   pdfFooter(doc,CORA,ML,MR,H,W);
 
@@ -3458,6 +3979,7 @@ function buildPDF(){
       doc.line(ML,dy,ML,dy+8);doc.setLineWidth(0.1);
       doc.setTextColor(232,101,10);doc.setFontSize(8);doc.setFont('helvetica','bold');
       doc.text(pdfTxt('LOCALISATION : '+dData.loc.toUpperCase()),ML+5,dy+5.5);
+      recPush({t:'loc', text:dData.loc});
       dy+=13;
     }
 
@@ -3465,9 +3987,10 @@ function buildPDF(){
     getDomainEquipList(dom).forEach(function(eq,i){
       var ev=dData.equips&&dData.equips[i]?dData.equips[i]:{};
       if(!equipHasContent(ev)) return; // ligne sans notation, remarque ni photo : non imprimée
-      var etatTxt=ev.etat===1?'Bon':ev.etat===2?'Moyen':ev.etat===3?'Mauvais':'--';
-      var critTxt=ev.crit===1?'1 - Sans':ev.crit===2?'2 - Moyen':ev.crit===3?'3 - Fort':'--';
-      rows.push([eq.n,etatTxt,critTxt,ev.obs||'']);
+      var etatTxt=ev.na==='nv'?'Non visité':ev.na==='so'?'Sans objet':ev.etat===1?'Bon':ev.etat===2?'Moyen':ev.etat===3?'Mauvais':'--';
+      var critTxt=ev.na?'--':ev.crit===1?'1 - Sans':ev.crit===2?'2 - Moyen':ev.crit===3?'3 - Fort':'--';
+      var inv=ev.inv||{}, invTxt=[inv.qte?inv.qte+' u.':'', [inv.marque,inv.modele].filter(Boolean).join(' '), inv.annee?'MES '+inv.annee:'', inv.puiss||'', (Number(inv.annee)&&Number(inv.dv))?'fin de vie '+(Number(inv.annee)+Number(inv.dv)):''].filter(Boolean).join(' - ');
+      rows.push([pdfTxt(eq.n)+(invTxt?'\n'+pdfTxt(invTxt):''),etatTxt,critTxt,ev.obs||'']);
     });
 
     if(rows.length) doc.autoTable({startY:dy,margin:{left:ML,right:MR},
@@ -3497,6 +4020,7 @@ function buildPDF(){
     // Commentaire général du thème
     var cmTxt=(dData.comment||'').trim();
     if(cmTxt){
+      recPush({t:'note', title:'Commentaire', text:cmTxt});
       var cmLines=doc.splitTextToSize(pdfTxt(cmTxt),CW-10);
       var cmH=cmLines.length*4+12;
       if(photoY+cmH>H-25){pdfFooter(doc,CORA,ML,MR,H,W);doc.addPage();pdfHeader(doc,dom.name+' (suite)',CORA,W,ML,MR);photoY=MT+28;}
@@ -3525,6 +4049,7 @@ function buildPDF(){
         try{
           doc.setFillColor(241,243,245);doc.rect(px,photoY,PW,PH,'F');
           pdfImageFit(doc, p.src, px, photoY, PW, PH, 'contain');
+          if(_rec){ var _ip=doc.getImageProperties(p.src); recPush({t:'photo', src:p.src, caption:p.eq, w:_ip.width, h:_ip.height}); }
           doc.setDrawColor(220,217,210);doc.setLineWidth(0.2);doc.rect(px,photoY,PW,PH);
           doc.setTextColor(90,90,90);doc.setFontSize(6);doc.setFont('helvetica','normal');
           doc.text(doc.splitTextToSize(p.eq,PW),px,photoY+PH+4);
@@ -3542,25 +4067,28 @@ function buildPDF(){
   pdfHeader(doc,pdfTxt("Plan d'actions priorisé"),CORA,W,ML,MR);
   var ay=MT+28;
   var allActions=buildActionList(S.terrain).map(function(a){
+    var m=actionMeta(a);
     return {
       priorite:a.prio===1?'URGENT':a.prio===2?'IMPORTANT':'A SURVEILLER',
       domaine:(a.hse?'[HSE] ':'')+a.domaine, equip:a.equip, loc:a.loc||'--',
-      etat:a.etat===3?'Mauvais':'Moyen', obs:a.obs
+      etat:a.etat===3?'Mauvais':'Moyen', obs:a.obs,
+      cout:m.cout==null?'--':Math.round(m.cout).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' '),
+      annee:String(m.annee)+(m.anneeDef?'*':''), porteur:m.porteur||'--'
     };
   });
   if(allActions.length===0){
     doc.setTextColor(90,90,90);doc.setFontSize(10);
-    doc.text('Aucune action a signaler.',ML,ay+10);
+    doc.text('Aucune action à signaler.',ML,ay+10); recPush({t:'p', text:'Aucune action à signaler.'});
   }else{
     doc.autoTable({startY:ay,margin:{left:ML,right:MR},
-      head:[['Priorite','Domaine','Equipement','Localisation','Etat','Observations']],
-      body:allActions.map(function(a){return[a.priorite,a.domaine,a.equip,a.loc,a.etat,a.obs];}),
+      head:[['Priorité','Domaine','Équipement','État','Observations','Coût € HT','Année','Porteur']],
+      body:allActions.map(function(a){return[a.priorite,pdfTxt(a.domaine),pdfTxt(a.equip),a.etat,pdfTxt(a.obs),a.cout,a.annee,a.porteur];}),
       theme:'grid',
       headStyles:{fillColor:CORA,textColor:[255,255,255],fontStyle:'bold',fontSize:8,cellPadding:3},
-      columnStyles:{0:{cellWidth:22,fontSize:7.5,fontStyle:'bold',halign:'center'},
-        1:{cellWidth:30,fontSize:7},2:{cellWidth:38,fontSize:7,fontStyle:'bold'},
-        3:{cellWidth:22,fontSize:7,halign:'center'},4:{cellWidth:16,fontSize:7,halign:'center'},
-        5:{cellWidth:46,fontSize:7,textColor:CGRIS}},
+      columnStyles:{0:{cellWidth:20,fontSize:7,fontStyle:'bold',halign:'center'},
+        1:{cellWidth:26,fontSize:7},2:{cellWidth:30,fontSize:7,fontStyle:'bold'},
+        3:{cellWidth:14,fontSize:7,halign:'center'},4:{cellWidth:'auto',fontSize:6.5,textColor:CGRIS},
+        5:{cellWidth:18,fontSize:7,halign:'right'},6:{cellWidth:12,fontSize:7,halign:'center'},7:{cellWidth:17,fontSize:7}},
       bodyStyles:{fontSize:7,cellPadding:2.5,lineColor:CBORD,lineWidth:0.1},
       alternateRowStyles:{fillColor:[249,247,244]},
       didParseCell:function(data){
@@ -3570,13 +4098,82 @@ function buildPDF(){
           else if(v==='IMPORTANT'){data.cell.styles.textColor=CORANGE;data.cell.styles.fillColor=CORANGE2;}
           else{data.cell.styles.textColor=CBLEU;data.cell.styles.fillColor=CBLEU2;}
         }
-        if(data.section==='body'&&data.column.index===4){
+        if(data.section==='body'&&data.column.index===3){
           var v=data.cell.text[0];
           if(v==='Mauvais'){data.cell.styles.textColor=CROUGE;data.cell.styles.fontStyle='bold';}
           else if(v==='Moyen'){data.cell.styles.textColor=CORANGE;data.cell.styles.fontStyle='bold';}
         }
       }
     });
+    doc.setTextColor(90,90,90);doc.setFontSize(6.5);doc.setFont('helvetica','italic');
+    doc.text(pdfTxt('* Année proposée par défaut selon la priorité (urgent : cette année, important : année suivante, autres : à trois ans).'),ML,doc.lastAutoTable.finalY+5);
+    recPush({t:'p', text:'* Année proposée par défaut selon la priorité (urgent : cette année, important : année suivante, autres : à trois ans).'});
+  }
+  pdfFooter(doc,CORA,ML,MR,H,W);
+
+  // =====================================================================
+  // PLAN PLURIANNUEL
+  // =====================================================================
+  doc.addPage();
+  pdfHeader(doc,pdfTxt('Plan pluriannuel de travaux'),CORA,W,ML,MR);
+  var PP=planPluri(), ppE=function(v){return v?Math.round(v).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' '):'--';};
+  doc.setTextColor(60,60,60);doc.setFontSize(8);doc.setFont('helvetica','normal');
+  doc.text(doc.splitTextToSize(pdfTxt('Montants en euros HT, issus du plan d\'actions. '+(PP.nc?PP.nc+' action(s) non chiffrée(s) ne sont pas comptées dans les totaux.':'Toutes les actions sont chiffrées.')),CW),ML,MT+30);
+  recPush({t:'p', text:'Montants en euros HT, issus du plan d\'actions. '+(PP.nc?PP.nc+' action(s) non chiffrée(s) ne sont pas comptées dans les totaux.':'Toutes les actions sont chiffrées.')});
+  doc.autoTable({startY:MT+38,margin:{left:ML,right:MR},
+    head:[['Année','Actions','Total','Bailleur','Preneur','À répartir','Non chiffrées']],
+    body:Object.keys(PP.years).map(function(yy){var Y=PP.years[yy];return [yy,Y.n||'--',ppE(Y.all),ppE(Y.B),ppE(Y.P),ppE(Y.R),Y.nc||'--'];}),
+    foot:[['Total','',ppE(PP.tot.all),ppE(PP.tot.B),ppE(PP.tot.P),ppE(PP.tot.R),PP.nc||'--']],
+    theme:'grid',headStyles:{fillColor:[30,42,53],textColor:[255,255,255],fontStyle:'bold',fontSize:8},
+    footStyles:{fillColor:[234,237,240],textColor:[30,42,53],fontStyle:'bold',fontSize:8},
+    bodyStyles:{fontSize:8,cellPadding:2.6,lineColor:CBORD,lineWidth:0.1,halign:'right'},
+    columnStyles:{0:{halign:'left',fontStyle:'bold'}}});
+  var REN=renewals();
+  if(REN.length){
+    var ry=doc.lastAutoTable.finalY+10;
+    doc.setTextColor(30,42,53);doc.setFontSize(9);doc.setFont('helvetica','bold');
+    doc.text(pdfTxt('Renouvellements prévisibles (fiches techniques)'),ML,ry);
+    recPush({t:'h2', text:'Renouvellements prévisibles (fiches techniques)'});
+    doc.autoTable({startY:ry+3,margin:{left:ML,right:MR},head:[['Fin de vie','Équipement','Thème','Mise en service']],
+      body:REN.map(function(r){return [r.fin,pdfTxt(r.equip+(r.marque?' - '+r.marque:'')),pdfTxt(r.dom),r.annee];}),
+      theme:'grid',headStyles:{fillColor:[30,42,53],textColor:[255,255,255],fontSize:8},bodyStyles:{fontSize:8,cellPadding:2.4,lineColor:CBORD,lineWidth:0.1}});
+  }
+  pdfFooter(doc,CORA,ML,MR,H,W);
+
+  // =====================================================================
+  // ÉCHÉANCIER RÉGLEMENTAIRE
+  // =====================================================================
+  doc.addPage();
+  pdfHeader(doc,pdfTxt('Échéancier réglementaire'),CORA,W,ML,MR);
+  var perLbl=function(m){var o=PER_OPTS.filter(function(x){return x[0]===m;})[0];return o?o[1]:(m+' mois');};
+  var vall=VERIFS.filter(verifApplies).map(function(v){var i=verifInfo(v);return {v:v,i:i};});
+  var vrows=vall.filter(function(x){var sv=x.i.sv;return sv.date||sv.st||sv.soc||sv.remarques;});
+  var vvide=vall.filter(function(x){return vrows.indexOf(x)===-1;});
+  doc.setTextColor(60,60,60);doc.setFontSize(8);doc.setFont('helvetica','normal');
+  doc.text(doc.splitTextToSize(pdfTxt('Périodicités à valider selon le régime de l\'immeuble (ERP, IGH, Code du travail). Situation au '+new Date().toLocaleDateString('fr-FR')+'.'),CW),ML,MT+30);
+  recPush({t:'p', text:'Périodicités à valider selon le régime de l\'immeuble (ERP, IGH, Code du travail). Situation au '+new Date().toLocaleDateString('fr-FR')+'.'});
+  doc.autoTable({startY:MT+38,margin:{left:ML,right:MR},
+    head:[['Vérification','Dernière','Périodicité','Échéance','Statut','Organisme']],
+    body:vrows.map(function(x){var sv=x.i.sv;return [pdfTxt(x.v.n),sv.date?fmtDate(sv.date):'--',perLbl(x.i.per),x.i.next?x.i.next.toLocaleDateString('fr-FR'):(x.i.per===0?'Ponctuelle':'--'),pdfTxt(x.i.days!==null&&x.i.days<0?'En retard'+(sv.st?' (dernière : '+sv.st+')':''):(sv.st||(x.i.lvl==='none'?'Non renseignée':''))),pdfTxt(sv.soc||'')];}),
+    theme:'grid',headStyles:{fillColor:[30,42,53],textColor:[255,255,255],fontStyle:'bold',fontSize:7.5},
+    bodyStyles:{fontSize:7.2,cellPadding:2.2,lineColor:CBORD,lineWidth:0.1},
+    columnStyles:{0:{cellWidth:62},1:{cellWidth:20,halign:'center'},2:{cellWidth:22},3:{cellWidth:20,halign:'center'},4:{cellWidth:24}},
+    didParseCell:function(data){
+      if(data.section!=='body') return;
+      var x=vrows[data.row.index]; if(!x) return;
+      if(data.column.index===3||data.column.index===4){
+        if(x.i.lvl==='late'){data.cell.styles.textColor=CROUGE;data.cell.styles.fontStyle='bold';}
+        else if(x.i.lvl==='soon'){data.cell.styles.textColor=CORANGE;data.cell.styles.fontStyle='bold';}
+      }
+    }});
+  if(vvide.length){
+    var vy=doc.lastAutoTable.finalY+8;
+    if(vy>H-40){pdfFooter(doc,CORA,ML,MR,H,W);doc.addPage();pdfHeader(doc,pdfTxt('Échéancier réglementaire (suite)'),CORA,W,ML,MR);vy=MT+30;}
+    doc.setTextColor(30,42,53);doc.setFontSize(8);doc.setFont('helvetica','bold');
+    doc.text(pdfTxt(vvide.length+' vérification(s) sans information à la date du rapport :'),ML,vy);
+    doc.setFont('helvetica','normal');doc.setTextColor(90,90,90);
+    doc.text(doc.splitTextToSize(pdfTxt(vvide.map(function(x){return x.v.n;}).join(' ; ')+'.'),CW),ML,vy+5);
+    recPush({t:'p', text:vvide.length+' vérification(s) sans information à la date du rapport : '+vvide.map(function(x){return x.v.n;}).join(' ; ')+'.'});
   }
   pdfFooter(doc,CORA,ML,MR,H,W);
 
@@ -3589,10 +4186,12 @@ function buildPDF(){
   }
 
   var fn='Mus B._AuditTech_'+site.replace(/[^a-zA-Z0-9]/g,'_').substring(0,30)+'_'+dRapport+'.pdf';
+  if(_rec) return;
   doc.save(fn);
 }
 
 function pdfHeader(doc,title,color,W,ML,MR){
+  if(!/\(suite\)| - Photos$/.test(String(title||''))) recPush({t:'h1', text:title});
   doc.setFillColor.apply(doc,color);
   doc.rect(0,0,W,22,'F');
   doc.setTextColor(255,255,255);doc.setFontSize(8);doc.setFont('helvetica','bold');
@@ -4175,7 +4774,7 @@ function buildExcelFormatted(){
   const ws_act={};
   r=makePageHeader(ws_act,"Plan d'actions priorisé",site,8);
   const act_hdrs=[[0,'Priorité'],[1,'Domaine'],[2,'Équipement'],[3,'Localisation'],
-                  [4,'État'],[5,'Criticité'],[6,'Observations']];
+                  [4,'État'],[5,'Criticité'],[6,'Observations'],[7,'Coût (€ HT)'],[8,'Année'],[9,'Porteur'],[10,'Motif']];
   act_hdrs.forEach(function([c,lbl]){
     ws_act[XLSX.utils.encode_cell({r:r,c:c})]={
       v:lbl,s:{font:font_s(true,'FFFFFF',9),fill:fill_s('F5813A'),
@@ -4188,7 +4787,8 @@ function buildExcelFormatted(){
     return {
       prio:a.prio, priorite:a.prio===1?'URGENT':a.prio===2?'IMPORTANT':'A SURVEILLER',
       domaine:(a.hse?'HSE — ':'')+a.domaine, equip:a.equip, loc:a.loc||'—',
-      etat:ETAT_MAP[a.etat]||'—', crit:CRIT_MAP[a.crit]||'—', obs:a.obs
+      etat:ETAT_MAP[a.etat]||'—', crit:CRIT_MAP[a.crit]||'—', obs:a.obs,
+      meta:actionMeta(a)
     };
   });
 
@@ -4205,10 +4805,14 @@ function buildExcelFormatted(){
       {v:a.etat,tc:es.tc,bg:es.bg,bold:true,border:bord_all(es.tc)},
       {v:a.crit,tc:cs.tc,bg:cs.bg,border:bord_all(cs.tc)},
       {v:a.obs,tc:'5A5A5A',bg:bg,border:bord_bot()},
+      {v:a.meta.cout==null?'':a.meta.cout,tc:'181816',bg:bg,border:bord_bot()},
+      {v:a.meta.annee,tc:'181816',bg:bg,border:bord_bot()},
+      {v:a.meta.porteur||'',tc:'181816',bg:bg,border:bord_bot()},
+      {v:a.meta.motif||'',tc:'181816',bg:bg,border:bord_bot()},
     ];
     row_data.forEach(function(d,c){
       ws_act[XLSX.utils.encode_cell({r:r,c:c})]={
-        v:d.v,s:{font:font_s(d.bold,d.tc,9),fill:fill_s(d.bg),
+        v:d.v,t:(typeof d.v==='number'?'n':'s'),s:{font:font_s(d.bold,d.tc,9),fill:fill_s(d.bg),
                  alignment:align_s(c===0||c>=4?'center':'left','center',true),
                  border:d.border}
       };
@@ -4223,8 +4827,8 @@ function buildExcelFormatted(){
     r++;
   }
 
-  ws_act['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:r+2,c:7}});
-  ws_act['!cols']=[{wch:15},{wch:26},{wch:28},{wch:18},{wch:12},{wch:20},{wch:40}];
+  ws_act['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:r+2,c:10}});
+  ws_act['!cols']=[{wch:15},{wch:26},{wch:28},{wch:18},{wch:12},{wch:20},{wch:40},{wch:12},{wch:8},{wch:12},{wch:16}];
   ws_act['!merges']=[{s:{r:1,c:0},e:{r:1,c:7}},{s:{r:2,c:0},e:{r:2,c:7}}];
   wb.SheetNames.push("Plan d'actions"); wb.Sheets["Plan d'actions"]=ws_act;
 
@@ -4280,6 +4884,7 @@ function buildTransferPayload(includePhotos){
   var payload = {
     v: 2,
     tv: TERRAIN_VERSION,
+    pec: S.pec || {},
     ts: Date.now(),
     site: S.adminData['a-site'] || '',
     aud: S.auditor || '',
@@ -4306,6 +4911,8 @@ function buildTransferPayload(includePhotos){
       if(!eq) return;
       // IMPORTANT: Firebase refuse les valeurs undefined — tout doit être string
       var eqData = { e: eq.etat || '', c: eq.crit || '', o: eq.obs || '' };
+      if(eq.na) eqData.s = eq.na;
+      if(eq.inv && Object.keys(eq.inv).some(function(k){ return eq.inv[k]; })) eqData.i = eq.inv;
       // Inclure les photos si demandé
       if(includePhotos && eq.photos && eq.photos.some(function(p){ return p !== null && p !== undefined; })){
         eqData.ph = eq.photos.filter(function(p){ return p !== null && p !== undefined; });
@@ -4487,7 +5094,7 @@ function importTransferCode(){
       S.terrain[did] = { loc: d.loc || '', comment: d.cm || '', equips: {} };
       Object.entries(d.eq || {}).forEach(function(eEntry){
         var eid = eEntry[0], eq = eEntry[1];
-        S.terrain[did].equips[eid] = { etat: eq.e, crit: eq.c, obs: eq.o || '', photos: [] };
+        S.terrain[did].equips[eid] = { etat: eq.e, crit: eq.c, obs: eq.o || '', na: eq.s || '', inv: eq.i || undefined, photos: [] };
       });
     });
     var upT = upgradeAuditParts(S.terrain, S.capex, data.tv);
@@ -4548,6 +5155,7 @@ function exportSession(){
     incidents: S.incidents || [],
     capex: S.capex || {},
     registre: S.registre || {},
+    pec: S.pec || {},
     terrain: {}
   };
 
@@ -4563,6 +5171,8 @@ function exportSession(){
       exportData.terrain[did].equips[eid] = {
         etat: eq.etat,
         crit: eq.crit,
+        na: eq.na || '',
+        inv: eq.inv || undefined,
         obs: eq.obs || ''
         // photos exclues — trop volumineuses pour le transfert
       };
@@ -4750,6 +5360,7 @@ function importFromJSON(file){
       S.incidents = data.incidents || [];
       S.capex = upJ.capex;
       S.registre = data.registre || {};
+      S.pec = data.pec || {};
       S.tv = TERRAIN_VERSION;
       saveState();
       // Clear all equip containers to force rebuild
@@ -5218,7 +5829,7 @@ loadState();
 // ============================================================
 // V2 PAGE NAVIGATION
 // ============================================================
-const PAGE_DEFS = [['admin-0', 'Identification du site', '🏢', 'Administration'], ['admin-1', 'Données techniques', '📐', 'Administration'], ['admin-2', 'Certifications & Labels', '🏆', 'Administration'], ['admin-3', 'Performance énergétique', '⚡', 'Administration'], ['admin-4', 'Diagnostics réglementaires', '📋', 'Administration'], ['admin-5', 'Contrats en cours', '📄', 'Administration'], ['admin-6', 'HSE — Vérif. réglementaires', '🛡️', 'Administration'], ['admin-7', 'Documents manquants', '⚠️', 'Administration'], ['admin-8', 'Compteurs', '🔢', 'Administration'], ['admin-9', 'Contrats maintenance', '📋', 'Administration'], ['admin-10', 'Historique sinistres', '📑', 'Administration'], ['terrain-0', 'Clos-couvert', '🏗️', 'HSE'], ['terrain-1', 'Courant fort', '⚡', 'HSE'], ['terrain-2', 'Réseaux / télécom', '🌐', 'HSE'], ['terrain-3', 'Sûreté', '🔐', 'HSE'], ['terrain-4', 'CVC', '🌡️', 'HSE'], ['terrain-5', 'Plomberie', '🔧', 'HSE'], ['terrain-6', 'Élévateurs', '🛗', 'HSE'], ['terrain-7', 'Sécu. incendie', '🔥', 'HSE'], ['terrain-8', 'Sécu. personnes', '🔒', 'HSE'], ['terrain-9', 'Parties communes', '🏢', 'HSE'], ['terrain-10', 'Accessibilité PMR', '♿', 'HSE'], ['terrain-11', 'Espaces ext. / VRD', '🌿', 'HSE'], ['terrain-12', 'Parking', '🅿️', 'HSE'], ['synthese', 'Synthèse & Rapport', '📊', 'Synthèse']];
+const PAGE_DEFS = [['admin-0', 'Identification du site', '🏢', 'Administration'], ['admin-1', 'Données techniques', '📐', 'Administration'], ['admin-2', 'Certifications & Labels', '🏆', 'Administration'], ['admin-3', 'Performance énergétique', '⚡', 'Administration'], ['admin-4', 'Diagnostics réglementaires', '📋', 'Administration'], ['admin-5', 'Contrats en cours', '📄', 'Administration'], ['admin-6', 'HSE — Vérif. réglementaires', '🛡️', 'Administration'], ['admin-7', 'Passation et documents', '⚠️', 'Administration'], ['admin-8', 'Compteurs', '🔢', 'Administration'], ['admin-9', 'Contrats maintenance', '📋', 'Administration'], ['admin-10', 'Historique sinistres', '📑', 'Administration'], ['terrain-0', 'Clos-couvert', '🏗️', 'HSE'], ['terrain-1', 'Courant fort', '⚡', 'HSE'], ['terrain-2', 'Réseaux / télécom', '🌐', 'HSE'], ['terrain-3', 'Sûreté', '🔐', 'HSE'], ['terrain-4', 'CVC', '🌡️', 'HSE'], ['terrain-5', 'Plomberie', '🔧', 'HSE'], ['terrain-6', 'Élévateurs', '🛗', 'HSE'], ['terrain-7', 'Sécu. incendie', '🔥', 'HSE'], ['terrain-8', 'Sécu. personnes', '🔒', 'HSE'], ['terrain-9', 'Parties communes', '🏢', 'HSE'], ['terrain-10', 'Accessibilité PMR', '♿', 'HSE'], ['terrain-11', 'Espaces ext. / VRD', '🌿', 'HSE'], ['terrain-12', 'Parking', '🅿️', 'HSE'], ['synthese', 'Synthèse & Rapport', '📊', 'Synthèse']];
 
 Object.freeze(PAGE_DEFS);
 const SECTION_FIRST = {admin:0, terrain:11, hse:11, synthese:24};
@@ -5373,8 +5984,15 @@ function buildEquipHTML(eq, i, sv){
     var on = sv[type] === val;
     return '<button type="button" class="rate-btn '+cls+(on?' on':'')+'" aria-pressed="'+on+'" onclick="setRate(this,\''+type+'\','+val+','+i+')">'+label+'</button>';
   }
-  return '<div class="equip-wrap'+(sv.etat===3?' is-bad':'')+'">'
-    +'<div class="equip-head"><div class="eq-title">'+esc(eq.n)+(eq.hse?'<span class="hse-tag" title="Compte dans la note de risque HSE">HSE</span>':'')+'</div>'
+  var na = sv.na || '';
+  var inv = sv.inv || {};
+  var invFilled = Object.keys(inv).some(function(k){ return inv[k]; });
+  function nab(val, label){ return '<button type="button" class="'+(na===val?'on':'')+'" aria-pressed="'+(na===val)+'" onclick="setNa(this,'+i+',\''+val+'\')">'+label+'</button>'; }
+  function invf(k, label, ph, mode){ return '<label class="pcell"><span>'+label+'</span><input type="text"'+(mode?' inputmode="'+mode+'"':'')+' value="'+esc(inv[k]||'')+'" placeholder="'+(ph||'')+'" oninput="setInv('+i+',\''+k+'\',this.value)"></label>'; }
+  var fin = (Number(inv.annee) && Number(inv.dv)) ? Number(inv.annee)+Number(inv.dv) : null;
+  return '<div class="equip-wrap'+(sv.etat===3?' is-bad':'')+(na?' is-na':'')+'">'
+    +'<div class="equip-head"><div class="eq-head-row"><div class="eq-title">'+esc(eq.n)+(eq.hse?'<span class="hse-tag" title="Compte dans la note de risque HSE">HSE</span>':'')+'</div>'
+    +'<div class="eq-na" role="group" aria-label="Statut">'+nab('so','Sans objet')+nab('nv','Non visité')+'</div></div>'
     +(eq.hint?'<div class="eq-hint">'+esc(eq.hint)+'</div>':'')+'</div>'
     +'<div class="equip-body">'
     +'<div class="equip-rating-row">'
@@ -5390,7 +6008,28 @@ function buildEquipHTML(eq, i, sv){
     +'<button type="button" class="photo-zone" onclick="addPhotoGallery('+i+')"><span class="photo-zone-icon">'+ic('image')+'</span><span class="photo-zone-text">Galerie <span class="pcnt" id="pcnt-'+uid+'">'+pcnt+'/5</span></span></button>'
     +'</div>'
     +'<div class="photo-previews" id="prev-'+uid+'"></div>'
+    +'<details class="eq-inv"'+(invFilled?' open':'')+'><summary>Fiche technique'+(fin?' <span class="eq-fin'+(fin<=new Date().getFullYear()?' late':'')+'">fin de vie '+fin+'</span>':'')+'</summary><div class="pverif-grid">'
+    +invf('qte','Quantité','','numeric')+invf('marque','Marque')+invf('modele','Modèle')+invf('annee','Mise en service','Année','numeric')
+    +invf('puiss','Puissance / capacité','Ex. : 250 kW')+invf('dv','Durée de vie (ans)','Ex. : 20','numeric')
+    +'</div></details>'
     +'</div></div>';
+}
+function setNa(btn, i, val){
+  initDomainData(i);
+  var eq = S.terrain[S.currentDomain].equips[i];
+  eq.na = eq.na === val ? '' : val;            // second clic = désélection
+  var card = btn.closest('.equip-wrap');
+  card.classList.toggle('is-na', !!eq.na);
+  card.querySelectorAll('.eq-na button').forEach(function(b){ var on = b === btn && !!eq.na; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  saveState();
+}
+var _invTimer = null;
+function setInv(i, k, val){
+  initDomainData(i);
+  var eq = S.terrain[S.currentDomain].equips[i];
+  if(!eq.inv || typeof eq.inv !== 'object') eq.inv = {};
+  eq.inv[k] = String(val).substring(0, 120);
+  clearTimeout(_invTimer); _invTimer = setTimeout(saveState, 500);
 }
 function saveDomainDirect(domIdx){
   const dk = String(domIdx);
@@ -5502,12 +6141,24 @@ function renderContracts(){
       +'<td><input value="'+esc(c.presta)+'" oninput="updateContract('+i+',\'presta\',this.value)" placeholder="Prestataire"></td>'
       +'<td><input value="'+esc(c.perim)+'" oninput="updateContract('+i+',\'perim\',this.value)" placeholder="Périmètre"></td>'
       +'<td><input type="date" value="'+esc(c.debut)+'" onchange="updateContract('+i+',\'debut\',this.value)"></td>'
-      +'<td><input type="date" value="'+esc(c.echeance)+'" onchange="updateContract('+i+',\'echeance\',this.value)"></td>'
+      +'<td><input type="date" value="'+esc(c.echeance)+'" onchange="updateContract('+i+',\'echeance\',this.value);renderContractLimit('+i+')"></td>'
+      +'<td><input value="'+esc(c.preavis||'')+'" inputmode="numeric" oninput="updateContract('+i+',\'preavis\',this.value);renderContractLimit('+i+')" placeholder="mois" style="width:64px"></td>'
+      +'<td><select onchange="updateContract('+i+',\'recond\',this.value)"><option value="">—</option>'+['Tacite','Expresse','Aucune'].map(function(o){ return '<option'+(c.recond===o?' selected':'')+'>'+o+'</option>'; }).join('')+'</select></td>'
+      +'<td id="climit-'+i+'">'+contractLimitHTML(c)+'</td>'
       +'<td><input value="'+esc(c.montant)+'" oninput="updateContract('+i+',\'montant\',this.value)" placeholder="€"></td>'
       +'<td><button class="btn-del-row" onclick="removeContractRow('+i+')">✕</button></td>'
       +'</tr>';
   });
 }
+
+function contractLimitHTML(c){
+  var d = contractLimit(c);
+  if(!d) return '<span class="pmuted">—</span>';
+  var days = Math.round((d - new Date()) / 86400000);
+  var cls = days < 0 ? 'ko' : days <= 90 ? 'warn' : 'ok';
+  return '<span class="pbadge ' + cls + '" title="Dernier jour pour envoyer la résiliation">' + fmtFR(d) + '</span>';
+}
+function renderContractLimit(i){ var el = document.getElementById('climit-' + i); if(el) el.innerHTML = contractLimitHTML(S.contracts[i] || {}); }
 
 function addIncidentRow(data){
   var d = data || {type:'Dégât des eaux', date:'', desc:'', cout:'', assurance:'Oui'};
@@ -6079,6 +6730,16 @@ function confirmMerge(){
     if(c) c.innerHTML = '';
   }
 
+  if(data.pec){
+    var mine = pecInit();
+    Object.keys(data.pec).forEach(function(k){
+      var v = data.pec[k];
+      if(Array.isArray(v)) mine[k] = (Array.isArray(mine[k]) ? mine[k] : []).concat(v);
+      else if(v && typeof v === 'object'){ mine[k] = mine[k] || {}; Object.keys(v).forEach(function(kk){ if(mine[k][kk] === undefined || mine[k][kk] === '') mine[k][kk] = v[kk]; }); }
+      else if(mine[k] === undefined || mine[k] === '') mine[k] = v;
+    });
+    saveState();
+  }
   showMergeStatus('ok','✓ Fusion réussie ! Les données de '+
     (theirAuditor||'votre collègue')+' ont été intégrées.');
   document.getElementById('merge-preview').style.display='none';
@@ -6130,6 +6791,646 @@ function getAuditSummary(){
   var addr = (S.adminData && S.adminData['a-address']) || '';
   return { site: site, addr: addr, auditor: S.auditor || '', date: new Date().toISOString() };
 }
+
+// ============================================================
+// PRISE EN CHARGE — passation, juridique, échéancier, ESG, plan pluriannuel
+// Toutes les données sont dans S.pec ; elles suivent l'audit (synchro, fichiers, Mes audits).
+// ============================================================
+function pecInit(){ if(!S.pec || typeof S.pec !== 'object') S.pec = {}; return S.pec; }
+function pecGet(path){
+  var o = pecInit(), parts = path.split('.');
+  for(var i = 0; i < parts.length; i++){ if(o == null) return ''; o = o[parts[i]]; }
+  return o == null ? '' : o;
+}
+function pecSet(path, val){
+  var o = pecInit(), parts = path.split('.');
+  for(var i = 0; i < parts.length - 1; i++){
+    if(!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {};
+    o = o[parts[i]];
+  }
+  o[parts[parts.length - 1]] = val;
+}
+var _pecTimer = null;
+function pecSave(){ clearTimeout(_pecTimer); _pecTimer = setTimeout(function(){ saveState(); }, 450); }
+function fmtFR(d){ if(!d) return '—'; var x = new Date(d); return isNaN(x) ? '—' : x.toLocaleDateString('fr-FR'); }
+function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(/\s/g,'').replace(',','.')); return isNaN(n) ? null : n; }
+function fmtNum(n, dec){ return n == null ? '—' : n.toLocaleString('fr-FR', {maximumFractionDigits: dec == null ? 0 : dec}); }
+function fmtEur(n){ return n == null ? '—' : n.toLocaleString('fr-FR', {maximumFractionDigits:0}) + ' €'; }
+function curYear(){ return new Date().getFullYear(); }
+
+// ---------- Onglets ----------
+var _tabState = {};
+function makeTabs(pageId, tabs){
+  var page = document.getElementById(pageId);
+  if(!page || page.querySelector(':scope > .ptabs')) return;
+  var nav = page.querySelector(':scope > .page-nav');
+  var first = document.createElement('div');
+  first.className = 'ptab-panel';
+  first.dataset.tab = tabs[0].id;
+  Array.from(page.children).forEach(function(ch){ if(ch !== nav) first.appendChild(ch); });
+  var bar = document.createElement('div');
+  bar.className = 'ptabs';
+  bar.setAttribute('role', 'tablist');
+  bar.innerHTML = tabs.map(function(t, k){
+    return '<button type="button" role="tab" class="ptab' + (k === 0 ? ' on' : '') + '" data-tab="' + t.id + '" onclick="showTab(\'' + pageId + '\',\'' + t.id + '\')">' + t.label + '<span class="ptab-badge" id="tb-' + pageId + '-' + t.id + '"></span></button>';
+  }).join('');
+  page.insertBefore(bar, nav);
+  page.insertBefore(first, nav);
+  tabs.slice(1).forEach(function(t){
+    var p = document.createElement('div');
+    p.className = 'ptab-panel';
+    p.dataset.tab = t.id;
+    p.hidden = true;
+    page.insertBefore(p, nav);
+  });
+  if(tabs[0].split){ tabs[0].split(first, page, nav); }
+  page._tabs = tabs;
+  _tabState[pageId] = tabs[0].id;
+}
+function showTab(pageId, tabId){
+  var page = document.getElementById(pageId);
+  if(!page) return;
+  _tabState[pageId] = tabId;
+  page.querySelectorAll(':scope > .ptabs .ptab').forEach(function(b){ var on = b.dataset.tab === tabId; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  page.querySelectorAll(':scope > .ptab-panel').forEach(function(p){ p.hidden = p.dataset.tab !== tabId; });
+  renderTabPanel(pageId, tabId);
+}
+function renderTabPanel(pageId, tabId){
+  var page = document.getElementById(pageId);
+  if(!page || !page._tabs) return;
+  var t = page._tabs.filter(function(x){ return x.id === tabId; })[0];
+  var panel = page.querySelector(':scope > .ptab-panel[data-tab="' + tabId + '"]');
+  if(t && t.render && panel){ panel.innerHTML = t.render(); applyIcons(panel); }
+  if(t && t.after) t.after(panel);
+  updateTabBadges();
+}
+function pecRefresh(){
+  Object.keys(_tabState).forEach(function(pid){ renderTabPanel(pid, _tabState[pid]); });
+}
+
+// ---------- Moteur de formulaires ----------
+// champ : {k:'jur.mandant', l:'Mandant', t:'text|date|number|select|area', o:[options], h:'aide', w:1|2, ph:''}
+function fieldHTML(f){
+  var v = pecGet(f.k), id = 'pec-' + f.k.replace(/\./g,'-');
+  var lab = '<label for="' + id + '">' + f.l + '</label>';
+  var inp;
+  if(f.t === 'select'){
+    inp = '<select id="' + id + '" data-pec="' + f.k + '"><option value="">—</option>' + f.o.map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+  } else if(f.t === 'area'){
+    inp = '<textarea id="' + id + '" data-pec="' + f.k + '" placeholder="' + esc(f.ph || '') + '">' + esc(v) + '</textarea>';
+  } else {
+    inp = '<input id="' + id + '" type="' + (f.t === 'number' ? 'text' : (f.t || 'text')) + '"' + (f.t === 'number' ? ' inputmode="decimal"' : '') + ' data-pec="' + f.k + '" value="' + esc(v) + '" placeholder="' + esc(f.ph || '') + '">';
+  }
+  return '<div class="pf' + (f.w === 2 ? ' pf-wide' : '') + '">' + lab + inp + (f.h ? '<div class="pf-hint">' + f.h + '</div>' : '') + '</div>';
+}
+function formHTML(title, fields, intro){
+  return '<section class="pcard">' + (title ? '<h3 class="pcard-h">' + title + '</h3>' : '') + (intro ? '<p class="pcard-intro">' + intro + '</p>' : '')
+    + '<div class="pgrid">' + fields.map(fieldHTML).join('') + '</div></section>';
+}
+// ---------- Moteur de listes ----------
+// cols : [{k, l, t, o, w}] ; données : S.pec[key] = [ {...} ]
+function listHTML(key, title, cols, addLabel, intro){
+  var rows = pecGet(key) || [];
+  if(!Array.isArray(rows)) rows = Object.values(rows);
+  var h = '<section class="pcard"><div class="pcard-top"><h3 class="pcard-h">' + title + (rows.length ? ' <span class="pcount">' + rows.length + '</span>' : '') + '</h3>'
+    + '<button type="button" class="pbtn" onclick="pecAddRow(\'' + key + '\')">+ ' + addLabel + '</button></div>'
+    + (intro ? '<p class="pcard-intro">' + intro + '</p>' : '');
+  if(!rows.length) h += '<p class="pempty">Aucune ligne pour l\'instant.</p>';
+  rows.forEach(function(r, i){
+    h += '<div class="prow">' + cols.map(function(c){
+      var v = r[c.k] == null ? '' : r[c.k], attr = 'data-pec-list="' + key + '" data-i="' + i + '" data-k="' + c.k + '"';
+      var inp = c.t === 'select'
+        ? '<select ' + attr + '><option value="">—</option>' + c.o.map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>'
+        : '<input ' + attr + ' type="' + (c.t === 'date' ? 'date' : 'text') + '"' + (c.t === 'number' ? ' inputmode="decimal"' : '') + ' value="' + esc(v) + '" placeholder="' + esc(c.ph || '') + '">';
+      return '<label class="pcell' + (c.w === 2 ? ' pcell-wide' : '') + '"><span>' + c.l + '</span>' + inp + '</label>';
+    }).join('') + '<button type="button" class="pdel" title="Supprimer la ligne" aria-label="Supprimer la ligne" onclick="pecDelRow(\'' + key + '\',' + i + ')">✕</button></div>';
+  });
+  return h + '</section>';
+}
+function pecAddRow(key){
+  var rows = pecGet(key); if(!Array.isArray(rows)) rows = rows ? Object.values(rows) : [];
+  rows.push({}); pecSet(key, rows); saveState(); pecRefresh();
+}
+function pecDelRow(key, i){
+  var rows = pecGet(key); if(!Array.isArray(rows)) rows = rows ? Object.values(rows) : [];
+  if(!confirm('Supprimer cette ligne ?')) return;
+  rows.splice(i, 1); pecSet(key, rows); saveState(); pecRefresh();
+}
+document.addEventListener('input', pecOnInput);
+document.addEventListener('change', pecOnInput);
+function pecOnInput(e){
+  var el = e.target;
+  if(el.dataset && el.dataset.pec){
+    pecSet(el.dataset.pec, String(el.value).substring(0, 2000));
+    pecSave(); pecCalcs(); updateTabBadges();
+  } else if(el.dataset && el.dataset.pecList){
+    var rows = pecGet(el.dataset.pecList); if(!Array.isArray(rows)) rows = rows ? Object.values(rows) : [];
+    var i = Number(el.dataset.i); if(!rows[i]) rows[i] = {};
+    rows[i][el.dataset.k] = String(el.value).substring(0, 500);
+    pecSet(el.dataset.pecList, rows); pecSave(); pecCalcs();
+  } else if(el.dataset && el.dataset.verif){
+    var key = el.dataset.verif, fld = el.dataset.f;
+    if(!S.adminData[key] || typeof S.adminData[key] !== 'object') S.adminData[key] = {};
+    S.adminData[key][fld] = String(el.value).substring(0, 500);
+    pecSave();
+    if(e.type === 'change') renderTabPanel('page-6', 'verifs');
+  } else if(el.dataset && el.dataset.act){
+    pecSet('actions.' + el.dataset.act + '.' + el.dataset.f, String(el.value).substring(0, 200));
+    pecSave();
+    if(e.type === 'change' && _tabState['page-24'] === 'pluri') renderTabPanel('page-24', 'pluri');
+  } else if(el.dataset && el.dataset.doc){
+    pecSet('docs.' + el.dataset.doc + '.' + el.dataset.f, String(el.value).substring(0, 300));
+    pecSave();
+  }
+}
+// Champs calculés (mis à jour sans re-rendre le formulaire)
+function pecCalcs(){
+  document.querySelectorAll('[data-calc]').forEach(function(el){
+    var fn = PEC_CALCS[el.dataset.calc];
+    if(fn) el.innerHTML = fn();
+  });
+}
+
+// ---------- 1. Identification : mandat, propriété, locataires, répartition ----------
+var F_JUR = [
+  {k:'jur.mandant', l:'Mandant (propriétaire)', ph:'Ex. : SCI … / OPCI … / fonds …'},
+  {k:'jur.mandantRep', l:'Représentant du mandant', ph:'Asset manager, interlocuteur'},
+  {k:'jur.gestPrec', l:'Ancien gestionnaire', ph:'Société et interlocuteur'},
+  {k:'jur.datePrise', l:'Prise d\'effet du mandat', t:'date'},
+  {k:'jur.regime', l:'Régime de propriété', t:'select', o:['Pleine propriété (monopropriété)','Copropriété','AFUL','ASL','Division en volumes','Autre']},
+  {k:'jur.lots', l:'Lots / tantièmes détenus', h:'Copropriété, AFUL, ASL ou volumes'},
+  {k:'jur.syndic', l:'Syndic / président de l\'AFUL ou de l\'ASL', ph:'Société'},
+  {k:'jur.syndicContact', l:'Contact du syndic', ph:'Nom, téléphone, e-mail'},
+  {k:'jur.urba', l:'Urbanisme (permis, conformité)', w:2, ph:'Références des permis, certificat de conformité…'},
+  {k:'jur.notes', l:'Observations', t:'area', w:2}
+];
+var C_LOCS = [
+  {k:'nom', l:'Locataire'}, {k:'lot', l:'Lot / étage'}, {k:'surface', l:'Surface (m²)', t:'number'},
+  {k:'activite', l:'Activité', t:'select', o:['Bureaux','Commerce','Activité / entrepôt','Habitation','Autre']},
+  {k:'type', l:'Type de bail', t:'select', o:['3-6-9','Dérogatoire','Ferme','Professionnel','Autre']},
+  {k:'debut', l:'Début', t:'date'}, {k:'fin', l:'Fin', t:'date'},
+  {k:'annexe', l:'Annexe environnementale', t:'select', o:['Signée','Non signée','Non requise']},
+  {k:'pinel', l:'Clause de charges', t:'select', o:['Conforme Pinel','Non conforme','Bail antérieur au 5 nov. 2014','À vérifier']}
+];
+// Répartition des travaux et charges — décret n° 2014-1317 du 3 novembre 2014 (art. R.145-35 du Code de commerce)
+// pinel:true = non refacturable au preneur pour les baux conclus ou renouvelés depuis le 5 novembre 2014
+var REPART_POSTES = [
+  {k:'gr606', l:'Grosses réparations (art. 606 du Code civil) et honoraires liés', pinel:true},
+  {k:'vetuste', l:'Travaux de vétusté ou de mise en conformité relevant des grosses réparations', pinel:true},
+  {k:'entretien', l:'Entretien courant et menues réparations des locaux loués'},
+  {k:'maint', l:'Maintenance et contrats d\'exploitation des équipements communs'},
+  {k:'rempl', l:'Remplacement d\'équipements hors grosses réparations'},
+  {k:'tf', l:'Taxe foncière et taxes additionnelles', h:'Refacturable seulement si le bail le prévoit'},
+  {k:'taxesUsage', l:'Taxes liées à l\'usage (ordures ménagères, bureaux en Île-de-France…)', h:'Refacturables seulement si le bail le prévoit'},
+  {k:'impotsBailleur', l:'Impôts dont le bailleur est redevable (dont sa CFE / CVAE)', pinel:true},
+  {k:'honoLoyers', l:'Honoraires du bailleur pour la gestion des loyers', pinel:true},
+  {k:'honoTech', l:'Honoraires de gestion technique de l\'immeuble'},
+  {k:'assur', l:'Assurance de l\'immeuble'},
+  {k:'vacants', l:'Charges et travaux des locaux vacants ou imputables à d\'autres locataires', pinel:true}
+];
+var REPART_CHOIX = ['Bailleur','Preneur','Partagé','Non prévu au bail'];
+var F_REPART = [
+  {k:'repart.source', l:'Référence', t:'select', o:['Clauses du bail type','Bail par bail','À vérifier']},
+  {k:'repart.pinel', l:'Baux soumis au décret Pinel', t:'select', o:['Oui, tous','En partie','Non, baux antérieurs au 5 nov. 2014','À vérifier'], h:'Baux conclus ou renouvelés depuis le 5 novembre 2014.'}
+];
+var F_PINEL_INFO = [
+  {k:'repart.inventaire', l:'Inventaire précis et limitatif des charges annexé au bail', t:'select', o:['Oui','Non','À vérifier'], h:'Art. L.145-40-2 du Code de commerce.'},
+  {k:'repart.recap', l:'État récapitulatif annuel des charges transmis', t:'select', o:['Oui','Non','À vérifier'], h:'Au plus tard le 30 septembre de l\'année suivante.'},
+  {k:'repart.travaux3', l:'État prévisionnel des travaux sur 3 ans et récapitulatif des 3 années passées', t:'select', o:['Oui','Non','À vérifier'], h:'À la signature du bail puis tous les 3 ans.'},
+  {k:'repart.bailleur', l:'Précisions : à la charge du bailleur', t:'area', w:2},
+  {k:'repart.preneur', l:'Précisions : à la charge du preneur', t:'area', w:2}
+];
+// Postes mis à la charge du preneur alors que le décret Pinel l'interdit
+function pinelAlerts(){
+  if(/^Non/.test(pecGet('repart.pinel') || '')) return [];
+  return REPART_POSTES.filter(function(r){
+    var v = pecGet('repart.p.' + r.k);
+    return r.pinel && (v === 'Preneur' || v === 'Partagé');
+  });
+}
+function renderRepartGrid(){
+  var h = '<section class="pcard"><h3 class="pcard-h">Répartition des travaux et des charges</h3>'
+    + '<p class="pcard-intro">Pour chaque poste, indiquez qui le supporte selon le bail. Les postes marqués « Pinel » ne peuvent pas être refacturés au preneur pour les baux conclus ou renouvelés depuis le 5 novembre 2014 (art. R.145-35 du Code de commerce).</p>'
+    + formHTML('', F_REPART).replace('<section class="pcard">','<div>').replace(/<\/section>$/,'</div>')
+    + '<div class="prep">';
+  REPART_POSTES.forEach(function(r){
+    var v = pecGet('repart.p.' + r.k), id = 'pec-repart-p-' + r.k;
+    h += '<div class="prep-row"><label for="' + id + '">' + esc(r.l) + (r.pinel ? ' <span class="pinel-tag" title="Non refacturable au preneur (art. R.145-35)">Pinel</span>' : '') + (r.h ? '<small>' + esc(r.h) + '</small>' : '') + '</label>'
+      + '<select id="' + id + '" data-pec="repart.p.' + r.k + '"><option value="">—</option>' + REPART_CHOIX.map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>';
+  });
+  h += '</div><div data-calc="pinel">' + PEC_CALCS.pinel() + '</div></section>';
+  return h;
+}
+function renderJuridique(){
+  return formHTML('Propriété et mandat', F_JUR)
+    + renderLocataires()
+    + renderRepartGrid()
+    + formHTML('Obligations d\'information du bailleur (loi Pinel)', F_PINEL_INFO);
+}
+function renderLocataires(){
+  var rows = pecGet('locs') || [], tot = 0, n2000 = 0, nAnn = 0;
+  (Array.isArray(rows) ? rows : []).forEach(function(r){
+    var s = num(r.surface) || 0; tot += s;
+    if(s > 2000 && (r.activite === 'Bureaux' || r.activite === 'Commerce')){ n2000++; if(r.annexe === 'Signée') nAnn++; }
+  });
+  var surf = num(S.adminData['a-surface']);
+  var h = '<div class="pkpis">'
+    + '<div><b>' + (rows.length || 0) + '</b><span>bail(s)</span></div>'
+    + '<div><b>' + fmtNum(tot) + ' m²</b><span>surface louée' + (surf ? ' — ' + fmtNum(tot / surf * 100) + ' % de ' + fmtNum(surf) + ' m²' : '') + '</span></div>'
+    + '<div><b>' + nAnn + ' / ' + n2000 + '</b><span>annexe(s) environnementale(s) signée(s) sur les baux de bureaux ou commerces de plus de 2 000 m²</span></div></div>';
+  return h + listHTML('locs', 'Locataires', C_LOCS, 'Ajouter un bail');
+}
+
+// ---------- 2. Documents et passation ----------
+var DOC_LIST = [
+  ['doe','DOE (dossier des ouvrages exécutés)'], ['diuo','DIUO'], ['plans_archi','Plans architecte à jour'],
+  ['plans_tech','Plans techniques (CVC, électricité, plomberie)'], ['plans_evac','Plans d\'évacuation et d\'intervention'],
+  ['pv_recep','PV de réception et levée des réserves'], ['do','Attestation dommages-ouvrage'], ['decennale','Attestations décennales des entreprises'],
+  ['notice_secu','Notice de sécurité'], ['pv_cs','Dernier PV de commission de sécurité', 'erp'], ['registre_secu','Registre de sécurité'],
+  ['rapports_verif','Rapports des vérifications périodiques'], ['carnet_sanit','Carnet sanitaire (légionelle)'], ['carnet_entr','Carnet d\'entretien de l\'immeuble'],
+  ['dta','DTA (amiante)'], ['etat_risques','État des risques (ERP)'], ['dpe','DPE'], ['operat','Attestation OPERAT'],
+  ['registre_acces','Registre public d\'accessibilité', 'erp'], ['reglement','Règlement de copropriété / statuts ASL', 'copro'],
+  ['baux','Baux, avenants et états des lieux'], ['contrats','Contrats en cours'], ['assurances','Attestations d\'assurance'],
+  ['budget','Budget et derniers comptes de charges'], ['bsd','Bordereaux de suivi des déchets']
+];
+function docApplies(d){
+  if(d[2] === 'erp') return (S.adminChips['chips-classif'] || []).indexOf('ERP') !== -1 || !!S.adminData['a-erp-cat'];
+  if(d[2] === 'copro') return /copro|volume|AFUL|ASL/i.test(pecGet('jur.regime') || '');
+  return true;
+}
+function docStats(){
+  var ok = 0, manq = 0, so = 0, nr = 0;
+  DOC_LIST.forEach(function(d){
+    if(!docApplies(d)) return;
+    var st = pecGet('docs.' + d[0] + '.st');
+    if(st === 'Reçu') ok++; else if(st === 'Manquant') manq++; else if(st === 'Sans objet') so++; else nr++;
+  });
+  return {ok:ok, manq:manq, so:so, nr:nr};
+}
+function renderDocs(){
+  var s = docStats();
+  var h = '<div class="pkpis"><div><b>' + s.ok + '</b><span>reçu(s)</span></div><div class="warn"><b>' + s.manq + '</b><span>manquant(s)</span></div><div><b>' + s.so + '</b><span>sans objet</span></div><div><b>' + s.nr + '</b><span>non renseigné(s)</span></div></div>';
+  h += '<section class="pcard"><h3 class="pcard-h">Pièces à obtenir de l\'ancien gestionnaire</h3><div class="pdocs">';
+  DOC_LIST.forEach(function(d){
+    if(!docApplies(d)) return;
+    var st = pecGet('docs.' + d[0] + '.st');
+    h += '<div class="pdoc"><div class="pdoc-n">' + d[1] + '</div><div class="pseg" role="group">'
+      + ['Reçu','Manquant','Sans objet'].map(function(o){
+          var cls = o === 'Reçu' ? 'ok' : o === 'Manquant' ? 'ko' : 'na';
+          return '<button type="button" class="' + cls + (st === o ? ' on' : '') + '" aria-pressed="' + (st === o) + '" onclick="setDocStatus(\'' + d[0] + '\',\'' + o + '\')">' + o + '</button>';
+        }).join('')
+      + '</div><input type="text" data-doc="' + d[0] + '" data-f="note" value="' + esc(pecGet('docs.' + d[0] + '.note')) + '" placeholder="Précision (date, version, où le trouver…)"></div>';
+  });
+  h += '</div></section>';
+  return h;
+}
+function setDocStatus(key, st){
+  var cur = pecGet('docs.' + key + '.st');
+  pecSet('docs.' + key + '.st', cur === st ? '' : st);   // second clic = désélection
+  saveState(); renderTabPanel('page-7', 'docs');
+}
+var C_KEYS = [{k:'objet', l:'Objet', ph:'Clés PC sécurité, badges, télécommandes…', w:2}, {k:'qte', l:'Quantité', t:'number'}, {k:'detenteur', l:'Détenteur'}, {k:'remis', l:'Remis', t:'select', o:['Oui','Non','Partiellement']}];
+var C_CODES = [{k:'objet', l:'Accès', ph:'Alarme intrusion, SSI, portail…'}, {k:'ou', l:'Qui détient le code / où le trouver', w:2}, {k:'note', l:'Remarque'}];
+var C_CONTACTS = [{k:'role', l:'Rôle', ph:'Mainteneur CVC, syndic, pompiers…'}, {k:'nom', l:'Nom'}, {k:'societe', l:'Société'}, {k:'tel', l:'Téléphone'}, {k:'mail', l:'E-mail'}, {k:'astreinte', l:'Astreinte', t:'select', o:['Oui','Non']}];
+var C_ENCOURS = [{k:'type', l:'Type', t:'select', o:['Travaux','Sinistre','Litige','Réserve non levée','Garantie en cours','Autre']}, {k:'objet', l:'Objet', w:2}, {k:'date', l:'Date', t:'date'}, {k:'statut', l:'Statut', t:'select', o:['À traiter','En cours','Clos']}, {k:'montant', l:'Montant (€)', t:'number'}];
+var F_BUDGET = [
+  {k:'budget.annee', l:'Exercice', ph:String(curYear())},
+  {k:'budget.fonct', l:'Budget de fonctionnement (€)', t:'number'},
+  {k:'budget.travaux', l:'Budget travaux voté (€)', t:'number'},
+  {k:'budget.refact', l:'Part refacturée aux locataires (%)', t:'number'},
+  {k:'budget.notes', l:'Observations', t:'area', w:2}
+];
+
+// ---------- 3. Vérifications réglementaires (échéancier) ----------
+// périodicité en mois (0 = ponctuelle) ; valeurs par défaut À VALIDER selon le régime de l'immeuble
+var VERIFS = [
+  {key:'hse-elec-ann', n:'Installations électriques — vérification périodique', per:12},
+  {key:'hse-elec-quad', n:'Installations électriques — vérification quadriennale', per:48},
+  {key:'hse-elec-q18', n:'Électricité — rapport Q18', per:12},
+  {key:'hse-thermo', n:'Thermographie infrarouge', per:12},
+  {key:'hse-foudre', n:'Paratonnerre / parafoudre', per:12},
+  {key:'hse-ssi', n:'SSI — vérification triennale par organisme agréé', per:36},
+  {key:'hse-ssi-ann', n:'SSI et désenfumage — vérification annuelle', per:12},
+  {key:'hse-ext', n:'Extincteurs et RIA', per:12},
+  {key:'hse-sprink', n:'Extinction automatique (sprinkler)', per:6},
+  {key:'hse-radio', n:'Continuité radioélectrique', per:12},
+  {key:'hse-gaz', n:'Installations gaz', per:12},
+  {key:'hse-chaud', n:'Chaudières — entretien', per:12},
+  {key:'hse-clim', n:'Climatisation / pompes à chaleur — inspection périodique', per:60},
+  {key:'hse-fluides', n:'Fluides frigorigènes — contrôle d\'étanchéité', per:12},
+  {key:'hse-esp', n:'Équipements sous pression', per:48},
+  {key:'hse-tar', n:'Tours aéroréfrigérantes (légionelle)', per:1},
+  {key:'hse-legio', n:'Légionelle — analyses de l\'eau chaude', per:12},
+  {key:'hse-disco', n:'Disconnecteurs', per:12},
+  {key:'hse-asc-ann', n:'Ascenseurs — vérification périodique', per:12},
+  {key:'hse-ctrl-asc', n:'Ascenseurs — contrôle technique quinquennal', per:60},
+  {key:'hse-mv-ann', n:'Monte-voitures — vérification annuelle', per:12},
+  {key:'hse-mv-quin', n:'Monte-voitures — contrôle quinquennal', per:60},
+  {key:'hse-nacelle', n:'Nacelles', per:6},
+  {key:'hse-ancrage', n:'Points d\'ancrage / lignes de vie', per:12},
+  {key:'hse-prt-auto', n:'Portes automatiques', per:6},
+  {key:'hse-prt-pk', n:'Portes automatiques du parking', per:6},
+  {key:'hse-barr', n:'Barrières automatiques', per:6},
+  {key:'hse-compact', n:'Compacteur', per:12},
+  {key:'hse-dta', n:'Amiante — DTA et évaluation périodique', per:36},
+  {key:'hse-crep', n:'Plomb (CREP) — parties d\'habitation', per:0, cond:'habitation'},
+  {key:'hse-autres', n:'Autres', per:0}
+];
+var PER_OPTS = [[0,'Ponctuelle'],[1,'Mensuelle'],[6,'Semestrielle'],[12,'Annuelle'],[24,'Biennale'],[36,'Triennale'],[48,'Quadriennale'],[60,'Quinquennale'],[120,'Décennale']];
+var VERIF_ST = ['Conforme','Avec réserves','Non conforme','Non réalisée','Sans objet'];
+function verifApplies(v){
+  if(v.cond === 'habitation') return (S.adminChips['chips-classif'] || []).indexOf('Habitation') !== -1;
+  return true;
+}
+function addMonths(d, m){ var x = new Date(d); if(isNaN(x)) return null; var day = x.getDate(); x.setMonth(x.getMonth() + m); if(x.getDate() < day) x.setDate(0); return x; }
+function verifInfo(v){
+  var sv = S.adminData[v.key] || {};
+  var per = sv.per === undefined || sv.per === '' ? v.per : Number(sv.per);
+  var next = (sv.date && per) ? addMonths(sv.date, per) : null;
+  var days = next ? Math.round((next - new Date()) / 86400000) : null;
+  var lvl = sv.st === 'Sans objet' ? 'na' : !sv.date ? 'none' : (days !== null && days < 0) ? 'late' : (days !== null && days <= 60) ? 'soon' : 'ok';
+  if(sv.st === 'Non conforme' || sv.st === 'Non réalisée') lvl = lvl === 'na' ? 'na' : 'late';
+  return {sv:sv, per:per, next:next, days:days, lvl:lvl};
+}
+// Reprise des dates saisies dans l'ancien registre de sécurité (une seule fois)
+function migrateRegistre(){
+  if(pecGet('regMigre')) return;
+  var map = {elec:'hse-elec-ann', asc:'hse-asc-ann', ssi:'hse-ssi-ann', gaz:'hse-gaz', ami:'hse-dta', plomb:'hse-crep', ext:'hse-ext', legio:'hse-legio'};
+  var stMap = {'conforme':'Conforme', 'non-conforme':'Non conforme', 'reserve':'Avec réserves'};
+  Object.keys(map).forEach(function(k){
+    var r = (S.registre || {})[k];
+    if(!r) return;
+    var key = map[k];
+    if(!S.adminData[key] || typeof S.adminData[key] !== 'object') S.adminData[key] = {};
+    if(r.date && !S.adminData[key].date) S.adminData[key].date = r.date;
+    if(r.conf && !S.adminData[key].st) S.adminData[key].st = stMap[r.conf] || '';
+  });
+  pecSet('regMigre', 1);
+}
+function verifCounts(){
+  var c = {late:0, soon:0, none:0};
+  VERIFS.forEach(function(v){ if(!verifApplies(v)) return; var i = verifInfo(v); if(c[i.lvl] !== undefined) c[i.lvl]++; });
+  return c;
+}
+function renderVerifs(){
+  var c = verifCounts();
+  var h = '<div class="pkpis"><div class="ko"><b>' + c.late + '</b><span>en retard ou non conforme(s)</span></div><div class="warn"><b>' + c.soon + '</b><span>à échéance sous 60 jours</span></div><div><b>' + c.none + '</b><span>sans date de dernière vérification</span></div></div>';
+  h += '<p class="pnote">Les périodicités proposées sont des valeurs par défaut. Elles dépendent du régime de l\'immeuble (ERP, IGH, Code du travail) : ajustez-les ligne par ligne après validation.</p>';
+  h += '<section class="pcard pverifs">';
+  VERIFS.forEach(function(v){
+    if(!verifApplies(v)) return;
+    var i = verifInfo(v), sv = i.sv;
+    var badge = i.lvl === 'late' ? '<span class="pbadge ko">' + (i.days !== null && i.days < 0 ? 'En retard' : 'À traiter') + '</span>'
+      : i.lvl === 'soon' ? '<span class="pbadge warn">Sous ' + i.days + ' j</span>'
+      : i.lvl === 'ok' ? '<span class="pbadge ok">À jour</span>'
+      : i.lvl === 'na' ? '<span class="pbadge">Sans objet</span>' : '<span class="pbadge">Non renseignée</span>';
+    h += '<div class="pverif lvl-' + i.lvl + '"><div class="pverif-top"><div class="pverif-n">' + esc(v.n) + '</div>' + badge + '</div><div class="pverif-grid">'
+      + '<label class="pcell"><span>Dernière vérification</span><input type="date" data-verif="' + v.key + '" data-f="date" value="' + esc(sv.date || '') + '"></label>'
+      + '<label class="pcell"><span>Périodicité</span><select data-verif="' + v.key + '" data-f="per">' + PER_OPTS.map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === i.per ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>'
+      + '<div class="pcell"><span>Prochaine échéance</span><b class="pnext">' + (i.next ? fmtFR(i.next) : (i.per === 0 ? 'Ponctuelle' : '—')) + '</b></div>'
+      + '<label class="pcell"><span>Statut</span><select data-verif="' + v.key + '" data-f="st"><option value="">—</option>' + VERIF_ST.map(function(o){ return '<option' + (sv.st === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>'
+      + '<label class="pcell"><span>Organisme</span><input type="text" data-verif="' + v.key + '" data-f="soc" value="' + esc(sv.soc || '') + '"></label>'
+      + '<label class="pcell"><span>Réserves (nombre)</span><input type="text" inputmode="numeric" data-verif="' + v.key + '" data-f="reserves" value="' + esc(sv.reserves || '') + '"></label>'
+      + '<label class="pcell pcell-wide"><span>Remarques</span><input type="text" data-verif="' + v.key + '" data-f="remarques" value="' + esc(sv.remarques || '') + '"></label>'
+      + '</div></div>';
+  });
+  return h + '</section>';
+}
+
+// ---------- 4. Contrats : préavis, assurances ----------
+var C_ASSUR = [{k:'type', l:'Type', t:'select', o:['Multirisque immeuble','Propriétaire non occupant','Dommages-ouvrage','Responsabilité civile','Autre']}, {k:'assureur', l:'Assureur / courtier'}, {k:'police', l:'N° de police'}, {k:'echeance', l:'Échéance', t:'date'}, {k:'attest', l:'Attestation', t:'select', o:['Reçue','Manquante']}];
+function contractLimit(c){
+  if(!c.echeance || c.preavis === undefined || c.preavis === '') return null;
+  var m = num(c.preavis); if(m == null) return null;
+  return addMonths(c.echeance, -m);
+}
+
+// ---------- 5. ESG ----------
+var F_DT = [
+  {k:'esg.surfTert', l:'Surface tertiaire assujettie (m²)', t:'number', h:'Décret tertiaire : bâtiments de 1 000 m² et plus à usage tertiaire.'},
+  {k:'esg.operat', l:'Déclaration OPERAT à jour', t:'select', o:['Oui','Non','À vérifier']},
+  {k:'esg.anneeRef', l:'Année de référence', ph:'2010 à 2019'},
+  {k:'esg.objectif', l:'Objectif retenu', t:'select', o:['Valeur relative (−40 % en 2030)','Valeur absolue (Cabs)','À définir']},
+  {k:'esg.consoRef', l:'Consommation de l\'année de référence (kWh)', t:'number'},
+  {k:'esg.consoDer', l:'Dernière consommation déclarée (kWh)', t:'number'}
+];
+var F_BACS = [
+  {k:'esg.puissCvc', l:'Puissance nominale CVC (kW)', t:'number', h:'Chauffage ou climatisation, combiné ou non à la ventilation.'},
+  {k:'esg.gtb', l:'Système d\'automatisation (GTB) conforme', t:'select', o:['Oui','Partiellement','Non','À vérifier']},
+  {k:'esg.bacsNotes', l:'Observations', t:'area', w:2}
+];
+var F_MOB = [
+  {k:'esg.irvePoints', l:'Points de recharge installés', t:'number'},
+  {k:'esg.irvePreeq', l:'Places pré-équipées', t:'select', o:['Oui','Partiellement','Non']},
+  {k:'esg.pkExt', l:'Surface du parking extérieur (m²)', t:'number'},
+  {k:'esg.ombr', l:'Ombrières photovoltaïques', t:'select', o:['Installées','À prévoir','Non concerné']},
+  {k:'esg.tri', l:'Tri 5 / 7 flux en place', t:'select', o:['Oui','Partiellement','Non']},
+  {k:'esg.bio', l:'Tri des biodéchets', t:'select', o:['Oui','Non','Non concerné']},
+  {k:'esg.dechetsNotes', l:'Observations', t:'area', w:2}
+];
+var F_IND = [
+  {k:'esg.surfRef', l:'Surface de référence (m²)', t:'number', ph:'Par défaut : surface totale'},
+  {k:'esg.energie', l:'Énergie finale annuelle (kWh)', t:'number'},
+  {k:'esg.ges', l:'Émissions annuelles (kgCO₂e)', t:'number'},
+  {k:'esg.eau', l:'Consommation d\'eau annuelle (m³)', t:'number'}
+];
+var PEC_CALCS = {
+  pinel: function(){
+    var al = pinelAlerts();
+    if(!al.length) return '';
+    return '<div class="pinel-alert"><b>' + al.length + ' poste' + (al.length > 1 ? 's' : '') + ' à revoir :</b> mis à la charge du preneur alors que le décret Pinel l\'interdit pour les baux conclus ou renouvelés depuis le 5 novembre 2014.<ul>'
+      + al.map(function(r){ return '<li>' + esc(r.l) + '</li>'; }).join('') + '</ul></div>';
+  },
+  dt: function(){
+    var r = num(pecGet('esg.consoRef')), d = num(pecGet('esg.consoDer'));
+    if(r == null || d == null || !r) return 'Renseignez les consommations de référence et la dernière déclarée pour mesurer l\'écart à l\'objectif.';
+    var g = (r - d) / r * 100, cible = r * 0.6;
+    return '<b>' + (g >= 0 ? '−' : '+') + fmtNum(Math.abs(g), 1) + ' %</b> par rapport à l\'année de référence. Objectif 2030 en valeur relative : ' + fmtNum(cible) + ' kWh (−40 %) — '
+      + (d <= cible ? 'atteint.' : 'reste ' + fmtNum(d - cible) + ' kWh à économiser.');
+  },
+  bacs: function(){
+    var p = num(pecGet('esg.puissCvc'));
+    if(p == null) return 'Renseignez la puissance pour savoir si le décret BACS s\'applique.';
+    if(p > 290) return '<b>Assujetti</b> (plus de 290 kW) : système d\'automatisation exigé depuis le 1er janvier 2025.';
+    if(p > 70) return '<b>Assujetti</b> (plus de 70 kW) : système d\'automatisation exigé au 1er janvier 2030.';
+    return 'Non assujetti (70 kW ou moins).';
+  },
+  ombr: function(){
+    var s = num(pecGet('esg.pkExt'));
+    if(s == null) return '';
+    return s > 1500 ? 'Parking extérieur de plus de 1 500 m² : concerné par l\'obligation d\'ombrières photovoltaïques (loi APER) ; calendrier à vérifier selon la surface.' : 'Parking extérieur de 1 500 m² ou moins : non concerné par l\'obligation d\'ombrières.';
+  },
+  ind: function(){
+    var s = num(pecGet('esg.surfRef')) || num(S.adminData['a-surface']);
+    if(!s) return 'Renseignez une surface pour calculer les ratios.';
+    var e = num(pecGet('esg.energie')), g = num(pecGet('esg.ges')), w = num(pecGet('esg.eau'));
+    return '<div class="pkpis tight"><div><b>' + (e == null ? '—' : fmtNum(e / s, 1)) + '</b><span>kWh/m²/an</span></div><div><b>' + (g == null ? '—' : fmtNum(g / s, 1)) + '</b><span>kgCO₂e/m²/an</span></div><div><b>' + (w == null ? '—' : fmtNum(w / s, 2)) + '</b><span>m³/m²/an</span></div></div>';
+  }
+};
+
+// ---------- 6. Plan d'actions : coût, année, porteur ; plan pluriannuel ----------
+var PORTEURS = ['Bailleur','Preneur','À répartir'];
+var MOTIFS = ['Réglementaire','Sécurité','Maintien en état','ESG / énergie','Valorisation'];
+function actionMeta(a){
+  var m = pecGet('actions.' + a.key) || {};
+  var defYear = curYear() + (a.prio === 1 ? 0 : a.prio === 2 ? 1 : 3);
+  return {cout: num(m.cout), annee: num(m.annee) || defYear, anneeDef: !num(m.annee), porteur: m.porteur || '', motif: m.motif || (a.hse ? 'Sécurité' : ''), raw: m};
+}
+function actionMetaHTML(a){
+  var m = actionMeta(a);
+  return '<div class="act-meta">'
+    + '<label><span>Coût estimé (€ HT)</span><input type="text" inputmode="decimal" data-act="' + a.key + '" data-f="cout" value="' + esc(m.raw.cout || '') + '"></label>'
+    + '<label><span>Année</span><input type="text" inputmode="numeric" data-act="' + a.key + '" data-f="annee" value="' + esc(m.raw.annee || '') + '" placeholder="' + m.annee + '"></label>'
+    + '<label><span>Porteur</span><select data-act="' + a.key + '" data-f="porteur"><option value="">—</option>' + PORTEURS.map(function(o){ return '<option' + (m.porteur === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>'
+    + '<label><span>Motif</span><select data-act="' + a.key + '" data-f="motif"><option value="">—</option>' + MOTIFS.map(function(o){ return '<option' + (m.motif === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>'
+    + '</div>';
+}
+function planPluri(){
+  var y0 = curYear(), years = {}, nc = 0, tot = {all:0, B:0, P:0, R:0};
+  for(var k = 0; k < 10; k++) years[y0 + k] = {n:0, all:0, B:0, P:0, R:0, nc:0};
+  buildActionList(S.terrain).forEach(function(a){
+    var m = actionMeta(a), y = Math.max(y0, Math.min(y0 + 9, m.annee));
+    var Y = years[y]; Y.n++;
+    if(m.cout == null){ Y.nc++; nc++; return; }
+    Y.all += m.cout; tot.all += m.cout;
+    var p = m.porteur === 'Bailleur' ? 'B' : m.porteur === 'Preneur' ? 'P' : 'R';
+    Y[p] += m.cout; tot[p] += m.cout;
+  });
+  return {years:years, nc:nc, tot:tot, y0:y0};
+}
+function fmtK(v){ return v ? fmtEur(v) : '—'; }
+function renderPluri(){
+  var P = planPluri();
+  var h = '<div class="pkpis"><div><b>' + fmtEur(P.tot.all) + '</b><span>chiffré sur 10 ans</span></div><div><b>' + fmtEur(P.tot.B) + '</b><span>à la charge du bailleur</span></div><div><b>' + fmtEur(P.tot.P) + '</b><span>à la charge du preneur</span></div><div class="' + (P.nc ? 'warn' : '') + '"><b>' + P.nc + '</b><span>action(s) non chiffrée(s)</span></div></div>';
+  h += '<p class="pnote">Le plan reprend les actions de l\'onglet « Plan d\'actions ». Sans année saisie, une action urgente est placée cette année, une importante l\'an prochain, les autres à trois ans.</p>';
+  h += '<section class="pcard"><div class="ptable-wrap"><table class="ptable"><thead><tr><th>Année</th><th>Actions</th><th>Total chiffré</th><th>Bailleur</th><th>Preneur</th><th>À répartir</th><th>Non chiffrées</th></tr></thead><tbody>';
+  Object.keys(P.years).forEach(function(y){
+    var Y = P.years[y];
+    h += '<tr' + (Y.n ? '' : ' class="dim"') + '><td>' + y + '</td><td>' + (Y.n || '—') + '</td><td><b>' + fmtK(Y.all) + '</b></td><td>' + fmtK(Y.B) + '</td><td>' + fmtK(Y.P) + '</td><td>' + fmtK(Y.R) + '</td><td>' + (Y.nc || '—') + '</td></tr>';
+  });
+  h += '</tbody><tfoot><tr><td>Total</td><td></td><td><b>' + fmtEur(P.tot.all) + '</b></td><td>' + fmtEur(P.tot.B) + '</td><td>' + fmtEur(P.tot.P) + '</td><td>' + fmtEur(P.tot.R) + '</td><td>' + (P.nc || '—') + '</td></tr></tfoot></table></div></section>';
+  var ren = renewals();
+  h += '<section class="pcard"><h3 class="pcard-h">Renouvellements prévisibles (fiches techniques)</h3>';
+  if(!ren.length) h += '<p class="pempty">Aucune fin de vie dans les dix ans. Renseignez l\'année de mise en service et la durée de vie dans la fiche technique des équipements.</p>';
+  else h += '<div class="ptable-wrap"><table class="ptable"><thead><tr><th>Fin de vie</th><th>Équipement</th><th>Thème</th><th>Mise en service</th></tr></thead><tbody>' + ren.map(function(r){ return '<tr' + (r.fin <= curYear() ? ' class="late"' : '') + '><td>' + r.fin + '</td><td>' + esc(r.equip) + (r.marque ? ' — ' + esc(r.marque) : '') + '</td><td>' + esc(r.dom) + '</td><td>' + r.annee + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  return h + '</section>';
+}
+function renewals(){
+  var out = [], lim = curYear() + 9;
+  orderedDomains().forEach(function(dom){
+    var d = S.terrain[String(dom.id)];
+    if(!d) return;
+    Object.entries(d.equips || {}).forEach(function(e){
+      var inv = (e[1] && e[1].inv) || {}, a = num(inv.annee), dv = num(inv.dv);
+      if(a && dv && a + dv <= lim) out.push({fin: a + dv, annee: a, equip: dom.equips[e[0]] ? dom.equips[e[0]].n : '?', marque: inv.marque || '', dom: dom.name});
+    });
+  });
+  return out.sort(function(x, y){ return x.fin - y.fin; });
+}
+
+// ---------- Synthèse : échéances, documents, en-cours ----------
+function renderEcheances(){
+  var rows = VERIFS.filter(verifApplies).map(function(v){ return {v:v, i:verifInfo(v)}; })
+    .filter(function(x){ return x.i.lvl === 'late' || x.i.lvl === 'soon' || x.i.lvl === 'none'; })
+    .sort(function(a, b){ var o = {late:0, soon:1, none:2}; return o[a.i.lvl] - o[b.i.lvl] || ((a.i.days || 0) - (b.i.days || 0)); });
+  var h = '<section class="pcard"><h3 class="pcard-h">Vérifications à traiter</h3>';
+  if(!rows.length) h += '<p class="pempty">Aucune vérification en retard, proche de l\'échéance ou sans date.</p>';
+  else h += '<div class="ptable-wrap"><table class="ptable"><thead><tr><th>Vérification</th><th>Dernière</th><th>Échéance</th><th>Situation</th></tr></thead><tbody>' + rows.map(function(x){
+    var s = x.i.lvl === 'late' ? '<span class="pbadge ko">' + (x.i.sv.st && x.i.days !== null && x.i.days >= 0 ? x.i.sv.st : 'En retard') + '</span>' : x.i.lvl === 'soon' ? '<span class="pbadge warn">Sous ' + x.i.days + ' j</span>' : '<span class="pbadge">Date inconnue</span>';
+    return '<tr><td>' + esc(x.v.n) + '</td><td>' + fmtFR(x.i.sv.date) + '</td><td>' + (x.i.next ? fmtFR(x.i.next) : '—') + '</td><td>' + s + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+  h += '<button type="button" class="pbtn" onclick="goToPage(6)">Ouvrir l\'échéancier</button></section>';
+  var miss = DOC_LIST.filter(function(d){ return docApplies(d) && pecGet('docs.' + d[0] + '.st') === 'Manquant'; });
+  h += '<section class="pcard"><h3 class="pcard-h">Documents manquants <span class="pcount">' + miss.length + '</span></h3>'
+    + (miss.length ? '<ul class="plist">' + miss.map(function(d){ var n = pecGet('docs.' + d[0] + '.note'); return '<li>' + d[1] + (n ? ' <span class="pmuted">— ' + esc(n) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="pempty">Aucun document marqué manquant.</p>')
+    + '<button type="button" class="pbtn" onclick="goToPage(7)">Ouvrir la passation</button></section>';
+  var enc = (pecGet('encours') || []).filter(function(r){ return r && r.statut !== 'Clos' && (r.objet || r.type); });
+  h += '<section class="pcard"><h3 class="pcard-h">En-cours repris <span class="pcount">' + enc.length + '</span></h3>'
+    + (enc.length ? '<ul class="plist">' + enc.map(function(r){ return '<li><b>' + esc(r.type || '') + '</b> ' + esc(r.objet || '') + (r.montant ? ' <span class="pmuted">— ' + fmtEur(num(r.montant)) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="pempty">Aucun travaux, sinistre ou litige en cours saisi.</p>')
+    + '</section>';
+  return h;
+}
+
+// ---------- Badges des onglets ----------
+function updateTabBadges(){
+  var set = function(id, n, cls){ var el = document.getElementById(id); if(el){ el.textContent = n ? n : ''; el.className = 'ptab-badge' + (n && cls ? ' ' + cls : ''); } };
+  var d = docStats(); set('tb-page-7-docs', d.manq, 'ko');
+  var c = verifCounts(); set('tb-page-6-verifs', c.late, 'ko');
+  set('tb-page-0-jur', pinelAlerts().length, 'ko');
+  set('tb-page-24-echeances', c.late + d.manq, 'ko');
+}
+
+// ---------- Construction des onglets ----------
+function pecBuildTabs(){
+  migrateRegistre();
+  makeTabs('page-0', [
+    {id:'site', label:'Site'},
+    {id:'jur', label:'Statut juridique', render:renderJuridique}
+  ]);
+  makeTabs('page-3', [
+    {id:'energie', label:'Énergie'},
+    {id:'dt', label:'Décret tertiaire et BACS', render:function(){ return formHTML('Décret tertiaire', F_DT) + '<p class="pcalc" data-calc="dt">' + PEC_CALCS.dt() + '</p>' + formHTML('Décret BACS', F_BACS) + '<p class="pcalc" data-calc="bacs">' + PEC_CALCS.bacs() + '</p>'; }},
+    {id:'mob', label:'Mobilité et déchets', render:function(){ return formHTML('Mobilité, parking et déchets', F_MOB) + '<p class="pcalc" data-calc="ombr">' + PEC_CALCS.ombr() + '</p>'; }},
+    {id:'ind', label:'Indicateurs', render:function(){ return formHTML('Indicateurs pour le mandant', F_IND, 'Valeurs annuelles. Les ratios se calculent automatiquement.') + '<div data-calc="ind">' + PEC_CALCS.ind() + '</div>'; }}
+  ]);
+  makeTabs('page-6', [
+    {id:'erp', label:'ERP, IGH, accessibilité'},
+    {id:'verifs', label:'Échéancier', render:renderVerifs}
+  ]);
+  makeTabs('page-7', [
+    {id:'docs', label:'Documents', split:function(first){
+        first.querySelectorAll('.group-label').forEach(function(g){ g.remove(); });
+        var head = first.querySelector('.card-head'); if(head) head.innerHTML = 'Autres documents manquants';
+        var z = document.createElement('div'); z.id = 'pec-docs'; first.insertBefore(z, first.firstChild);
+      }, after:function(){ var z = document.getElementById('pec-docs'); if(z){ z.innerHTML = renderDocs(); applyIcons(z); } }},
+    {id:'cles', label:'Clés et accès', render:function(){ return listHTML('keys', 'Clés, badges et télécommandes', C_KEYS, 'Ajouter') + listHTML('codes', 'Accès protégés par un code', C_CODES, 'Ajouter', 'Ne saisissez jamais un code ici : indiquez seulement qui le détient ou où le trouver.'); }},
+    {id:'contacts', label:'Contacts', render:function(){ return listHTML('contacts', 'Contacts et astreintes', C_CONTACTS, 'Ajouter un contact'); }},
+    {id:'encours', label:'En-cours', render:function(){ return listHTML('encours', 'Travaux, sinistres, litiges et réserves en cours', C_ENCOURS, 'Ajouter'); }},
+    {id:'budget', label:'Budget', render:function(){ return formHTML('Budget de l\'exercice', F_BUDGET); }}
+  ]);
+  makeTabs('page-9', [
+    {id:'maint', label:'Maintenance'},
+    {id:'assur', label:'Assurances', render:function(){ return listHTML('assur', 'Assurances de l\'immeuble', C_ASSUR, 'Ajouter une police'); }}
+  ]);
+  makeTabs('page-24', [
+    {id:'vue', label:'Vue d\'ensemble', split:splitSynthese},
+    {id:'actions', label:'Plan d\'actions'},
+    {id:'pluri', label:'Plan pluriannuel', render:renderPluri},
+    {id:'echeances', label:'Échéances et documents', render:renderEcheances},
+    {id:'capex', label:'CAPEX'}
+  ]);
+  Object.keys(_tabState).forEach(function(pid){ renderTabPanel(pid, _tabState[pid]); });
+  updateTabBadges();
+}
+// Page 6 : le panneau « Échéancier » doit être le premier ; l'existant (ERP/IGH/PMR) passe en second
+// (makeTabs met toujours l'existant dans le premier onglet : on inverse ensuite)
+function fixPage6(){
+  var page = document.getElementById('page-6');
+  if(!page || !page._tabs) return;
+  var bar = page.querySelector(':scope > .ptabs');
+  var bErp = bar.querySelector('[data-tab="erp"]'), bVer = bar.querySelector('[data-tab="verifs"]');
+  bar.insertBefore(bVer, bErp);
+  // l'ancien tableau de vérifications est remplacé par l'échéancier
+  var old = document.getElementById('hse-tbody');
+  if(old){ var card = old.closest('.card'); if(card) card.style.display = 'none'; }
+  page.querySelectorAll(':scope > .ptab-panel[data-tab="erp"] > .group-label').forEach(function(g, k){ if(k === 0) g.style.display = 'none'; });
+  showTab('page-6', 'verifs');
+}
+// Synthèse : répartir le contenu existant entre les onglets selon les titres de section
+function splitSynthese(first, page){
+  var target = {"Plan d'actions priorisé":'actions', 'Non-conformités détectées':'actions', 'Tableau de synthèse CAPEX':'capex', 'Registre de sécurité':'hide'};
+  var cur = 'vue';
+  Array.from(first.children).forEach(function(ch){
+    if(ch.classList.contains('group-label')){ var t = ch.textContent.trim(); cur = target[t] || 'vue'; }
+    if(cur === 'vue') return;
+    if(cur === 'hide'){ ch.style.display = 'none'; return; }
+    var p = page.querySelector(':scope > .ptab-panel[data-tab="' + cur + '"]');
+    if(p) p.appendChild(ch);
+  });
+}
+window.addEventListener('load', function(){
+  try{ pecBuildTabs(); fixPage6(); }catch(e){ console.error('onglets', e); }
+});
 
 // ============================================================
 // MES AUDITS — bibliothèque dans l'appareil (IndexedDB) + fichiers
@@ -6205,6 +7506,7 @@ function isAuditEmpty(){
   if(Object.values(S.adminData || {}).some(function(v){ return v && String(v).trim(); })) return false;
   if(Object.values(S.terrain || {}).some(function(d){ return domainHasContent(d); })) return false;
   if((S.counters||[]).length || (S.contracts||[]).length || (S.incidents||[]).length) return false;
+  if(S.pec && JSON.stringify(S.pec).replace(/"regMigre":1,?/,'').length > 4) return false;
   return true;
 }
 function metaFromPayload(id, payload, when){
@@ -6227,7 +7529,7 @@ function saveCurrentToLibrary(){
 function clearAuditState(){
   S.adminData = {}; S.adminChips = {}; S.singleChips = {}; S.terrain = {};
   S.auditor = ''; S.counters = []; S.contracts = []; S.incidents = [];
-  S.capex = {}; S.registre = {}; S.tv = TERRAIN_VERSION; S.coverPhoto = null;
+  S.capex = {}; S.registre = {}; S.pec = {}; S.tv = TERRAIN_VERSION; S.coverPhoto = null;
   S.currentDomain = 0; S.currentLoc = '';
   try{
     for(var d = 0; d <= 15; d++) localStorage.removeItem('audittech_photos_' + d);
@@ -6251,6 +7553,7 @@ function refreshAllUI(){
   try{ goToPage(_currentPage); }catch(e){}
   refreshAuditSelect();
   updateNavCounts();
+  try{ pecRefresh(); }catch(e){}
 }
 // Ouvre un audit (données au format charge utile) comme audit en cours
 function openAuditPayload(data, id){
@@ -6424,11 +7727,11 @@ function legacyExportToPayload(o){
     tr[did] = {loc: d.loc || '', cm: d.comment || '', eq: {}};
     Object.entries(d.equips || {}).forEach(function(q){
       var eq = q[1] || {};
-      tr[did].eq[q[0]] = {e: eq.etat || '', c: eq.crit || '', o: eq.obs || ''};
+      tr[did].eq[q[0]] = {e: eq.etat || '', c: eq.crit || '', o: eq.obs || '', s: eq.na || '', i: eq.inv || undefined};
     });
   });
   return {v:2, tv:o.tv, site:o.site || '', aud:o.auditor || '', ad:o.adminData || {}, ac:o.adminChips || {}, sc:o.singleChips || {},
-          ct:o.counters || [], co:o.contracts || [], inc:o.incidents || [], cx:o.capex || {}, rg:o.registre || {}, tr:tr};
+          ct:o.counters || [], co:o.contracts || [], inc:o.incidents || [], cx:o.capex || {}, rg:o.registre || {}, pec:o.pec || {}, tr:tr};
 }
 function handleAuditFileText(txt){
   var obj;
@@ -6982,6 +8285,7 @@ function importCloudData(data){
     S.incidents = data.inc ? Object.values(data.inc) : [];
     S.capex = data.cx || {};
     S.registre = data.rg || {};
+    S.pec = data.pec || {};
     if(!data.cp && !data._noPhotos){ S.coverPhoto = null; try{ localStorage.removeItem('audittech_cover_photo'); }catch(e){} }
     // Restaurer la cover photo si présente
     if(data.cp){
@@ -6998,7 +8302,7 @@ function importCloudData(data){
       Object.entries(dData.eq || {}).forEach(function(eEntry){
         var eId = eEntry[0], eq = eEntry[1];
         if(!eq) return;
-        nt[dId].equips[eId] = {etat: eq.e || '', crit: eq.c || '', obs: eq.o || '', photos: (eq.ph && eq.ph.length) ? eq.ph.slice() : []};
+        nt[dId].equips[eId] = {etat: eq.e || '', crit: eq.c || '', obs: eq.o || '', na: eq.s || '', inv: eq.i || undefined, photos: (eq.ph && eq.ph.length) ? eq.ph.slice() : []};
       });
     });
     var up = upgradeAuditParts(nt, S.capex, data.tv);
@@ -7117,7 +8421,7 @@ function showSyncDiag(){
   h += '<div style="background:#f5f5f5;border-radius:8px;padding:10px;font-size:12px;line-height:1.7;margin-bottom:10px">';
   h += '<b>Compte :</b> ' + (_fbUser ? esc(_fbUser.email) : '❌ non connecté') + '<br>';
   h += '<b>Cet appareil :</b> ' + esc(loc.site) + ' — ' + loc.eq + ' équipements, ' + loc.ph + ' photos<br>';
-  h += '<b>Écoute cloud :</b> ' + (_fbListener ? '✅' : '❌') + ' &nbsp; <b>Version :</b> sync-12';
+  h += '<b>Écoute cloud :</b> ' + (_fbListener ? '✅' : '❌') + ' &nbsp; <b>Version :</b> sync-14';
   h += '</div>';
   h += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">';
   h += '<button onclick="diagForcePush()" style="' + btn + 'background:#388e3c">📤 Envoyer cet appareil vers le cloud</button>';
